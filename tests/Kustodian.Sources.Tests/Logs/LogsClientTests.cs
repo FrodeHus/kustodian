@@ -21,7 +21,7 @@ public class LogsClientTests
 
     private RunDiagnostics Diagnostics() => new(_time);
 
-    private Task<LogsAnswer> Run(StubGraph stub, string customerId = Workspace, string kql = "T", string timespan = "P1D") =>
+    private Task<LogsAnswer> Run(StubGraph stub, string customerId = Workspace, string kql = "T", string? timespan = "P1D") =>
         Client(stub).RunAsync(Account, customerId, kql, timespan, Diagnostics(), TestContext.Current.CancellationToken);
 
     private static StubGraph Answering(HttpStatusCode status, string fixture) =>
@@ -38,6 +38,16 @@ public class LogsClientTests
         Assert.Equal(HttpMethod.Post, seen.Method);
         Assert.Equal($"https://api.loganalytics.azure.com/v1/workspaces/{Workspace}/query", seen.Uri!.AbsoluteUri);
         Assert.Equal("""{"query":"T","timespan":"P1D"}""", seen.Body);
+    }
+
+    [Fact]
+    public async Task No_timespan_is_left_out_of_the_body()
+    {
+        var stub = Answering(HttpStatusCode.OK, "logs-query-200.json");
+
+        await Run(stub, timespan: null);
+
+        Assert.Equal("""{"query":"T"}""", Assert.Single(stub.Seen).Body);
     }
 
     [Fact]

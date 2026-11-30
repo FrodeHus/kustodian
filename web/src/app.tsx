@@ -1163,6 +1163,8 @@ function Toolbar(props: ToolbarProps) {
     onSignIn,
   } = props;
   const running = tab.run?.state === 'running';
+  // Run sends the selection when there is one: the toolbar says so, since a selected `let` line alone is a query error.
+  const selected = useTabs((s) => (s.cursors[tab.id]?.selection ?? '') !== '');
   // A Log Analytics query runs on a workspace the user picked, never a default.
   const needsWorkspace = lacksWorkspace(tab);
   const runTitle = needsWorkspace ? 'Pick a workspace before running.' : undefined;
@@ -1181,7 +1183,7 @@ function Toolbar(props: ToolbarProps) {
         </svg>
         Run
       </button>
-      <span className="faint whitespace-nowrap text-[12px]">the block at the cursor</span>
+      <span className="faint whitespace-nowrap text-[12px]">{selected ? 'the selection' : 'the block at the cursor'}</span>
       <span className="kbd">{MOD} Enter</span>
       <button type="button" className="btn ghost" disabled={needsWorkspace} title={runTitle} onClick={() => onRun('all')}>
         Run all <span className="kbd">{SHIFT} Enter</span>

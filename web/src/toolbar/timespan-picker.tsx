@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { DEFAULT_TIMESPAN } from '../tabs/tab-store';
-import { DAY_MS, interval } from './timespan';
+import { DAY_MS, IN_QUERY, interval } from './timespan';
 
 /** The timespans the menu offers (spec 8.1: 1, 7 or 30 days, or custom). */
 const PRESETS = [
@@ -24,13 +24,16 @@ const toIso = (at: Date) => at.toISOString().replace(/\.\d{3}Z$/, 'Z');
 
 const short = (at: Date) => at.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
-const isPreset = (timespan: string) => PRESETS.some((p) => p.value === timespan);
+const isPreset = (timespan: string) => timespan === IN_QUERY || PRESETS.some((p) => p.value === timespan);
 
 /** What the trigger says: a preset's name, a custom range's dates, or a stored timespan as it is written. */
 function timespanText(timespan: string): string {
   const preset = PRESETS.find((p) => p.value === timespan);
   if (preset) {
     return preset.label;
+  }
+  if (timespan === IN_QUERY) {
+    return 'Set in query';
   }
   const range = interval(timespan);
   return range ? `${short(range[0])} – ${short(range[1])}` : timespan;
@@ -250,6 +253,16 @@ function TimespanMenu({ current, maxDays, onChoose }: { current: string; maxDays
           {p.label}
         </button>
       ))}
+      <button
+        type="button"
+        role="menuitemradio"
+        aria-checked={current === IN_QUERY}
+        className={current === IN_QUERY ? 'on' : undefined}
+        title="Send no timespan: the query's own time filter decides."
+        onClick={() => onChoose(IN_QUERY)}
+      >
+        Set in query
+      </button>
       <button
         ref={customItem}
         type="button"

@@ -21,5 +21,14 @@ public class QueryOptionsTests
         Assert.Equal("The timespan can cover at most 730 days.", QueryOptions.Problem(new("P731D", null, [Ws()])));
     }
 
+    [Fact]
+    public void Set_in_query_is_fine_and_sends_no_timespan()
+    {
+        Assert.Null(QueryOptions.Problem(new(QueryOptions.TimespanInQuery, null)));
+        Assert.Null(QueryOptions.SentTimespan(new(QueryOptions.TimespanInQuery, null), "P1D"));
+        Assert.Equal("P7D", QueryOptions.SentTimespan(new("P7D", null), "P1D"));
+        Assert.Equal("P1D", QueryOptions.SentTimespan(null, "P1D"));
+    }
+
     [Fact] public void Empty_list_counts_as_none() => Assert.Equal("The timespan can cover at most 30 days.", QueryOptions.Problem(new("P31D", null, [])));
 }

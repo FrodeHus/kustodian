@@ -5,6 +5,7 @@ import { useRevisions } from '../library/saving';
 import { errorText } from '../shell/errors';
 import { newId } from '../shell/ids';
 import { failed as failedRun, useTabs } from '../tabs/tab-store';
+import { IN_QUERY } from '../toolbar/timespan';
 import type {
   HistoryQuery,
   HistoryRecordAnswer,
@@ -307,7 +308,7 @@ function queue(
   const hunting = source === 'hunting' || source === 'logs' ? s.doc.parameters.find((p) => p.huntingTimespan) : undefined;
   const timespan = runParams.options?.timespan;
   const span: ResolvedParam[] =
-    hunting && timespan && !params.some((p) => p.name === hunting.name)
+    hunting && timespan && timespan !== IN_QUERY && !params.some((p) => p.name === hunting.name)
       ? [
           {
             name: hunting.name,

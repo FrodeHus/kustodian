@@ -68,7 +68,7 @@ public sealed class HuntingQuerySource(HuntingClient client, ArmDirectory direct
             }
 
             progress?.Report(new RunEvent("requesting", "Running the query in Microsoft Defender", diagnostics.RunId));
-            var answer = await client.RunAsync(request.AccountKey, substitution.Text!, request.Options?.Timespan ?? DefaultTimespan,
+            var answer = await client.RunAsync(request.AccountKey, substitution.Text!, QueryOptions.SentTimespan(request.Options, DefaultTimespan),
                 match?.CustomerId, diagnostics, ct);
             progress?.Report(new RunEvent("done", "Microsoft Defender answered", diagnostics.RunId));
             if (answer.Outcome == RunOutcome.QueryError && answer is { Line: { } line, Column: { } column })

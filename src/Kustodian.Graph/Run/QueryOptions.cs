@@ -34,6 +34,13 @@ public sealed partial record QueryOptions(string? Timespan, ArgScope? Scope, IRe
 
     public const int MaxSubscriptions = 100;
 
+    /// <summary>The <see cref="Timespan"/> that sends none: the query's own time filter decides ("Set in query").</summary>
+    public const string TimespanInQuery = "query";
+
+    /// <summary>The timespan a source sends: none for <see cref="TimespanInQuery"/>, else the option or <paramref name="fallback"/>.</summary>
+    public static string? SentTimespan(QueryOptions? options, string fallback) =>
+        options?.Timespan is TimespanInQuery ? null : options?.Timespan ?? fallback;
+
     /// <summary>What options with no parts set look like, for filling a partial one.</summary>
     public static QueryOptions Default { get; } = new(null, null);
 
@@ -49,7 +56,7 @@ public sealed partial record QueryOptions(string? Timespan, ArgScope? Scope, IRe
             return null;
         }
 
-        if (options.Timespan is { } timespan)
+        if (options.Timespan is { } timespan and not TimespanInQuery)
         {
             if (Length(timespan) is not { } length || length <= TimeSpan.Zero)
             {

@@ -7,6 +7,11 @@ follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- **Timespan "Set in query"**: the timespan menu on Log Analytics and hunting tabs has **Set in query**, which sends no
+  timespan so the query's own time filter decides.
+- **Run says when it sends the selection**: the toolbar reads "the selection" next to Run while text is selected, as Run then
+  sends only that text.
+
 - **Log cost estimator solution**: estimated ingestion and retention cost per Log Analytics table and plan from `Usage`,
   a comparison with Sentinel commitment tiers, the cost of streaming Defender XDR tables (measured in advanced hunting), and
   an estimate for a new custom table. Prices, retention and factors are workbook parameters. See

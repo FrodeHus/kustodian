@@ -3,6 +3,7 @@ using System.Net;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Kustodian.Graph.Engine;
 using Kustodian.Graph.Fetch;
 using Kustodian.Graph.Run;
@@ -48,11 +49,12 @@ public sealed class LogsClient(HttpClient logs, TimeProvider? time = null)
 
     private static readonly JsonSerializerOptions RequestJson = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
-    private sealed record QueryRequest(string Query, string Timespan);
+    // No timespan is written for "Set in query": the query's own time filter decides.
+    private sealed record QueryRequest(string Query, [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Timespan);
 
-    /// <summary>Runs <paramref name="kql"/> over <paramref name="timespan"/> (ISO 8601) on the workspace
+    /// <summary>Runs <paramref name="kql"/> over <paramref name="timespan"/> (ISO 8601; null leaves it to the query) on the workspace
     /// <paramref name="customerId"/> (a GUID) for <paramref name="accountKey"/>, logging the request in <paramref name="d"/>.</summary>
-    public async Task<LogsAnswer> RunAsync(string accountKey, string customerId, string kql, string timespan, RunDiagnostics d,
+    public async Task<LogsAnswer> RunAsync(string accountKey, string customerId, string kql, string? timespan, RunDiagnostics d,
         CancellationToken ct)
     {
         // The id goes into the path: only a GUID, never a "/" or "..".

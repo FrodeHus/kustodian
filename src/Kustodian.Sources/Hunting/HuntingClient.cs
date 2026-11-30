@@ -54,7 +54,7 @@ public sealed class HuntingClient(HttpClient graph, TimeProvider? time = null)
     private static readonly JsonSerializerOptions RequestJson = new() { PropertyNamingPolicy = null };
 
     /// <summary>The request body, with Graph's own property names.</summary>
-    private sealed record HuntingRequest(string Query, string Timespan)
+    private sealed record HuntingRequest(string Query, [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? Timespan)
     {
         // Written only when set: without it the body is what advanced hunting has always been sent.
         [JsonPropertyName("workspaceId")]
@@ -62,9 +62,9 @@ public sealed class HuntingClient(HttpClient graph, TimeProvider? time = null)
         public string? WorkspaceId { get; init; }
     }
 
-    /// <summary>Runs <paramref name="kql"/> over <paramref name="timespan"/> (ISO 8601) for <paramref name="accountKey"/>, logging
+    /// <summary>Runs <paramref name="kql"/> over <paramref name="timespan"/> (ISO 8601; null leaves it to the query) for <paramref name="accountKey"/>, logging
     /// the request in <paramref name="d"/>.</summary>
-    public async Task<HuntingAnswer> RunAsync(string accountKey, string kql, string timespan, string? workspaceId, RunDiagnostics d,
+    public async Task<HuntingAnswer> RunAsync(string accountKey, string kql, string? timespan, string? workspaceId, RunDiagnostics d,
         CancellationToken ct)
     {
         var json = JsonSerializer.Serialize(new HuntingRequest(kql, timespan) { WorkspaceId = workspaceId }, RequestJson);
