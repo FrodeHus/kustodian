@@ -17,6 +17,9 @@ public sealed class HuntingQuerySource(HuntingClient client, ArmDirectory direct
 {
     public const string DefaultTimespan = "P30D";
 
+    /// <summary>The longest timespan with a workspace (<see cref="QueryOptions.MaxTimespanWithWorkspace"/>).</summary>
+    public const string WorkspaceTimespan = "P730D";
+
     private readonly ILogger<HuntingQuerySource> _log = logger ?? NullLogger<HuntingQuerySource>.Instance;
 
     public string Name => "hunting";
@@ -68,7 +71,10 @@ public sealed class HuntingQuerySource(HuntingClient client, ArmDirectory direct
             }
 
             progress?.Report(new RunEvent("requesting", "Running the query in Microsoft Defender", diagnostics.RunId));
-            var answer = await client.RunAsync(request.AccountKey, substitution.Text!, QueryOptions.SentTimespan(request.Options, DefaultTimespan),
+            // Graph applies the shorter of the timespan (30 days when none is sent) and the query's own filter, so "Set in query"
+            // sends the longest the data reaches back.
+            var timespan = QueryOptions.SentTimespan(request.Options, DefaultTimespan) ?? (match is null ? DefaultTimespan : WorkspaceTimespan);
+            var answer = await client.RunAsync(request.AccountKey, substitution.Text!, timespan,
                 match?.CustomerId, diagnostics, ct);
             progress?.Report(new RunEvent("done", "Microsoft Defender answered", diagnostics.RunId));
             if (answer.Outcome == RunOutcome.QueryError && answer is { Line: { } line, Column: { } column })

@@ -7,8 +7,9 @@ follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- **Timespan "Set in query"**: the timespan menu on Log Analytics and hunting tabs has **Set in query**, which sends no
-  timespan so the query's own time filter decides.
+- **Timespan "Set in query"**: the timespan menu on Log Analytics and hunting tabs has **Set in query**, which leaves the
+  time range to the query's own time filter. Log Analytics is sent no timespan; hunting is sent the longest its data reaches
+  back (30 days, or 730 with a workspace).
 - **Run says when it sends the selection**: the toolbar reads "the selection" next to Run while text is selected, as Run then
   sends only that text.
 

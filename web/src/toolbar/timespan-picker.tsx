@@ -258,7 +258,7 @@ function TimespanMenu({ current, maxDays, onChoose }: { current: string; maxDays
         role="menuitemradio"
         aria-checked={current === IN_QUERY}
         className={current === IN_QUERY ? 'on' : undefined}
-        title="Send no timespan: the query's own time filter decides."
+        title="The query's own time filter decides."
         onClick={() => onChoose(IN_QUERY)}
       >
         Set in query

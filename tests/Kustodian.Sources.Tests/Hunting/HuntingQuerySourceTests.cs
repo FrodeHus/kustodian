@@ -402,6 +402,20 @@ public class HuntingQuerySourceTests
     }
 
     [Fact]
+    public async Task Set_in_query_sends_the_longest_timespan_the_data_reaches_back()
+    {
+        var graph = Answering(HttpStatusCode.OK, "hunting-run-200.json");
+        var arm = new StubGraph(_ => StubGraph.Json(HttpStatusCode.OK, WorkspaceList(Guid1)));
+        var source = Source(graph, arm);
+
+        await source.RunAsync(Request("T", new QueryOptions(QueryOptions.TimespanInQuery, null)), null, TestContext.Current.CancellationToken);
+        await source.RunAsync(Request("T", OnWorkspace(QueryOptions.TimespanInQuery)), null, TestContext.Current.CancellationToken);
+
+        Assert.Equal("""{"Query":"T","Timespan":"P30D"}""", graph.Seen[0].Body);
+        Assert.Equal($$"""{"Query":"T","Timespan":"P730D","workspaceId":"{{Guid1}}"}""", graph.Seen[1].Body);
+    }
+
+    [Fact]
     public async Task A_workspace_is_sent_as_workspaceId()
     {
         var graph = Answering(HttpStatusCode.OK, "hunting-run-200.json");
