@@ -1,16 +1,16 @@
 {
   "format": 1,
-  "generatedAt": "2026-11-21T05:19:06.0562576+00:00",
+  "generatedAt": "2026-12-02T05:25:55.5132851+00:00",
   "files": [
     {
       "path": "graph-beta.json",
-      "sha256": "498c425acdacbadba0c4f6cbe134dec5508865b1167f17e5d9eb88553c2d7a19",
-      "size": 4147655
+      "sha256": "5a2c02ac3e550ca17c96dc9a49c36afe15cfd1c6ce2dc23809402b46a6d0ded6",
+      "size": 4187833
     },
     {
       "path": "graph-permissions.json",
-      "sha256": "9afddaadb38060ffbca62aed6eabd9444f56c17ec0009518e06d081187b73ede",
-      "size": 171865
+      "sha256": "554ce44e1fd0ea2515402417d2b9ec5e3fbb307717fb544f03f03e8687ba9a81",
+      "size": 173287
     }
   ]
 }

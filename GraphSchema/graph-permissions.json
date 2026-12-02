@@ -1,5 +1,5 @@
 {
-  "source": "msgraph-metadata@6515412a38ee4efb99669442b697df15b7f55c36; permissions https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-devx-content/master/permissions/new/permissions.json",
+  "source": "msgraph-metadata@ecf8ae31295b715e4a624febde79d71112814d23; permissions https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-devx-content/master/permissions/new/permissions.json",
   "permissions": [
     {
       "name": "APIConnectors.ReadWrite.All",
@@ -570,7 +570,8 @@
         "admin/configurationManagement/configurationDrifts",
         "admin/configurationManagement/configurationMonitoringResults",
         "admin/configurationManagement/configurationMonitors",
-        "admin/configurationManagement/configurationSnapshotJobs"
+        "admin/configurationManagement/configurationSnapshotJobs",
+        "admin/configurationManagement/configurationTemplates"
       ]
     },
     {
@@ -581,7 +582,8 @@
         "admin/configurationManagement/configurationDrifts",
         "admin/configurationManagement/configurationMonitoringResults",
         "admin/configurationManagement/configurationMonitors",
-        "admin/configurationManagement/configurationSnapshotJobs"
+        "admin/configurationManagement/configurationSnapshotJobs",
+        "admin/configurationManagement/configurationTemplates"
       ]
     },
     {
@@ -1696,6 +1698,7 @@
       "adminConsent": true,
       "description": "Allows the app to read the Entra Backup configuration, list snapshots and jobs, and enumerate the changes of a specific preview job, on your behalf.",
       "tables": [
+        "directory/recovery/configuration",
         "directory/recovery/snapshots"
       ]
     },
@@ -2332,7 +2335,8 @@
         "networkAccess/settings/customBlockPage",
         "networkAccess/threatIntelligencePolicies",
         "networkAccess/tls/externalCertificateAuthorityCertificates",
-        "networkAccess/tlsInspectionPolicies"
+        "networkAccess/tlsInspectionPolicies",
+        "networkAccess/webFilteringPolicies"
       ]
     },
     {
@@ -2355,7 +2359,8 @@
         "networkAccess/settings/crossTenantAccess",
         "networkAccess/settings/customBlockPage",
         "networkAccess/threatIntelligencePolicies",
-        "networkAccess/tlsInspectionPolicies"
+        "networkAccess/tlsInspectionPolicies",
+        "networkAccess/webFilteringPolicies"
       ]
     },
     {
@@ -2631,6 +2636,14 @@
       ]
     },
     {
+      "name": "Policy.Read.AuthFeatureToggle",
+      "adminConsent": true,
+      "description": "Allows the app to read your organization's feature toggle policy on your behalf.",
+      "tables": [
+        "policies/authenticationFeatureTogglePolicy"
+      ]
+    },
+    {
       "name": "Policy.Read.AuthenticationMethod",
       "adminConsent": true,
       "description": "Allows the app to read the authentication method policies for your tenant, on your behalf.",
@@ -2709,6 +2722,14 @@
         "policies/homeRealmDiscoveryPolicies",
         "policies/tokenIssuancePolicies",
         "policies/tokenLifetimePolicies"
+      ]
+    },
+    {
+      "name": "Policy.ReadWrite.AuthFeatureToggle",
+      "adminConsent": true,
+      "description": "Allows the app to read and update your organization's feature toggle policy on your behalf.",
+      "tables": [
+        "policies/authenticationFeatureTogglePolicy"
       ]
     },
     {
@@ -3916,6 +3937,22 @@
       "description": "Allows an app to read your organization's threat assessment requests on your behalf. Also allows the app to create new requests to assess threats received by your organization on your behalf.",
       "tables": [
         "informationProtection/threatAssessmentRequests"
+      ]
+    },
+    {
+      "name": "ThreatHunting.Read.All",
+      "adminConsent": true,
+      "description": "Allows the app to run hunting queries and read hunting schema tables, saved hunting queries, and built-in and saved hunting functions that you can access.",
+      "tables": [
+        "security/huntingSavedFunctions"
+      ]
+    },
+    {
+      "name": "ThreatHunting.ReadWrite.All",
+      "adminConsent": true,
+      "description": "Allows the app to run hunting queries and to read and write hunting functions on your behalf.",
+      "tables": [
+        "security/huntingSavedFunctions"
       ]
     },
     {

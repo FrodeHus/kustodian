@@ -1,6 +1,6 @@
 {
-  "source": "msgraph-metadata@6515412a38ee4efb99669442b697df15b7f55c36; permissions https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-devx-content/master/permissions/new/permissions.json",
-  "generatedAt": "2026-11-21T05:19:06.0562576+00:00",
+  "source": "msgraph-metadata@ecf8ae31295b715e4a624febde79d71112814d23; permissions https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-devx-content/master/permissions/new/permissions.json",
+  "generatedAt": "2026-12-02T05:25:55.5132851+00:00",
   "tables": [
     {
       "name": "accessReviewDecisions",
@@ -492,6 +492,12 @@
           "selectOnly": false
         },
         {
+          "name": "resourceVersion",
+          "type": "int",
+          "description": "The processing framework for the baseline resource. A missing value or 0 identifies a DSC-based resource; 1 identifies a V2-framework resource.",
+          "selectOnly": false
+        },
+        {
           "name": "status",
           "type": "string",
           "description": "Status of the drift. The possible values are: active, fixed, unknownFutureValue. Supports $filter (eq, ne) and $orderby.",
@@ -539,6 +545,12 @@
             "ge",
             "le"
           ],
+          "selectOnly": false
+        },
+        {
+          "name": "driftsFixed",
+          "type": "int",
+          "description": "The number of drifts fixed during a monitor run. Read-only.",
           "selectOnly": false
         },
         {
@@ -717,6 +729,13 @@
           "complexType": "microsoft.graph.openComplexDictionaryType"
         },
         {
+          "name": "runningOnBehalfOf",
+          "type": "dynamic",
+          "description": "The identity of the user on whose behalf the monitor runs. Read-only.",
+          "selectOnly": false,
+          "complexType": "microsoft.graph.identitySet"
+        },
+        {
           "name": "status",
           "type": "string",
           "description": "Status of the monitor. The possible values are: active, inactive, unknownFutureValue. The default is active. An applyOnce monitor becomes inactive after execution. Supports $filter (eq, ne) and $orderby.",
@@ -724,6 +743,12 @@
             "eq",
             "ne"
           ],
+          "selectOnly": false
+        },
+        {
+          "name": "templateOwnerTenantId",
+          "type": "string",
+          "description": "The identifier of the tenant that owns the referenced template. For a template in the same tenant, the service populates this property automatically. Supports $filter.",
           "selectOnly": false
         },
         {
@@ -892,6 +917,68 @@
           "selectOnly": false,
           "collection": true,
           "complexType": "microsoft.graph.baselineResource"
+        }
+      ]
+    },
+    {
+      "name": "admin_configurationManagement_configurationTemplates",
+      "path": "admin/configurationManagement/configurationTemplates",
+      "entityType": "microsoft.graph.configurationTemplate",
+      "description": "",
+      "docsUrl": "https://learn.microsoft.com/graph/api/resources/configurationtemplate?view=graph-rest-beta",
+      "permissions": [
+        "ConfigurationMonitoring.Read.All"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "The unique identifier for an entity. Read-only.",
+          "selectOnly": false
+        },
+        {
+          "name": "createdBy",
+          "type": "dynamic",
+          "description": "The identity that created the template. Read-only.",
+          "selectOnly": false,
+          "complexType": "microsoft.graph.identitySet"
+        },
+        {
+          "name": "createdDateTime",
+          "type": "datetime",
+          "description": "The date and time in ISO 8601 format and UTC. Read-only. Supports $filter and $orderby.",
+          "selectOnly": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "The description of the template.",
+          "selectOnly": false
+        },
+        {
+          "name": "displayName",
+          "type": "string",
+          "description": "The display name of the template.",
+          "selectOnly": false
+        },
+        {
+          "name": "lastModifiedBy",
+          "type": "dynamic",
+          "description": "The identity that last modified the template. Read-only.",
+          "selectOnly": false,
+          "complexType": "microsoft.graph.identitySet"
+        },
+        {
+          "name": "lastModifiedDateTime",
+          "type": "datetime",
+          "description": "The date and time in ISO 8601 format and UTC. Identifies when the template was last modified. Read-only.",
+          "selectOnly": false
+        },
+        {
+          "name": "tenantId",
+          "type": "string",
+          "description": "The identifier of the tenant that owns the template. Read-only. Supports $filter.",
+          "selectOnly": false
         }
       ]
     },
@@ -1354,57 +1441,68 @@
         {
           "name": "assignedPolicy",
           "type": "dynamic",
-          "description": "",
+          "description": "The reference to the policy definition and version to assign. Supply a policyDefinitionReference and its @odata.type discriminator.",
           "selectOnly": false,
           "complexType": "microsoft.graph.assignedPolicyReference"
         },
         {
           "name": "createdDateTime",
           "type": "datetime",
-          "description": "",
+          "description": "The date and time the object was created, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).",
+          "filter": [
+            "le",
+            "gt"
+          ],
           "selectOnly": false
         },
         {
           "name": "deletedDateTime",
           "type": "datetime",
-          "description": "",
+          "description": "The date and time the object was deleted, in ISO 8601 format and UTC. Null for an active object. Read-only.",
           "selectOnly": false
         },
         {
           "name": "enforcementMode",
           "type": "string",
-          "description": "",
+          "description": "Controls whether the assignment's effect is applied. doNotEnforce, the default, evaluates and records the result without applying the effect. enforce applies the effect. The possible values are: doNotEnforce, enforce, unknownFutureValue.",
           "selectOnly": false
         },
         {
           "name": "isEnabled",
           "type": "bool",
-          "description": "",
+          "description": "Indicates whether the assignment is evaluated. The default is true. Supports $filter (eq).",
+          "filter": [
+            "eq"
+          ],
           "selectOnly": false
         },
         {
           "name": "lastModifiedDateTime",
           "type": "datetime",
-          "description": "",
+          "description": "The date and time the object was last modified, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).",
+          "filter": [
+            "le",
+            "gt"
+          ],
           "selectOnly": false
         },
         {
           "name": "params",
           "type": "dynamic",
-          "description": "",
+          "description": "The JSON parameter values for the assignment. Values are validated against the referenced definition's paramsSchema; declared defaults are applied.",
           "selectOnly": false,
           "complexType": "microsoft.graph.Json"
         },
         {
           "name": "scope",
           "type": "string",
-          "description": "",
+          "description": "The scope of the assignment. Currently, only tenant-wide scope (/) is supported. The default is /.",
           "selectOnly": false
         },
         {
           "name": "uniqueName",
           "type": "string",
-          "description": "",
+          "description": "The user-supplied, immutable unique name and primary key. Required on creation. Must start with an ASCII letter, contain only ASCII letters, digits, or underscores, and have at most 128 characters. The prefixes microsoft and ms (including msft) are reserved, regardless of case. This is the assignment's name, not the referenced definition's name.",
           "selectOnly": false
         }
       ]
@@ -1422,63 +1520,74 @@
         {
           "name": "category",
           "type": "string",
-          "description": "",
+          "description": "The functional category extracted from the Rego policy metadata. The default is notSpecified. Supports $filter (eq). Read-only. The possible values are: notSpecified, workloadIdentity, identityAndTenant, privilegedAccess, zeroTrust, agenticIdentity, networkAccess, unknownFutureValue.",
+          "filter": [
+            "eq"
+          ],
           "selectOnly": false
         },
         {
           "name": "createdDateTime",
           "type": "datetime",
-          "description": "",
+          "description": "The date and time the object was created, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).",
+          "filter": [
+            "le",
+            "gt"
+          ],
           "selectOnly": false
         },
         {
           "name": "deletedDateTime",
           "type": "datetime",
-          "description": "",
+          "description": "The date and time the object was deleted, in ISO 8601 format and UTC. Null for an active object. Read-only.",
           "selectOnly": false
         },
         {
           "name": "description",
           "type": "string",
-          "description": "",
+          "description": "The description extracted from the Rego policy metadata. Maximum length is 1,024 characters. Read-only.",
           "selectOnly": false
         },
         {
           "name": "displayName",
           "type": "string",
-          "description": "",
+          "description": "The display name extracted from the Rego policy's metadata.title. Maximum length is 128 characters. Read-only.",
           "selectOnly": false
         },
         {
           "name": "lastModifiedDateTime",
           "type": "datetime",
-          "description": "",
+          "description": "The date and time the object was last modified, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).",
+          "filter": [
+            "le",
+            "gt"
+          ],
           "selectOnly": false
         },
         {
           "name": "paramsSchema",
           "type": "dynamic",
-          "description": "",
+          "description": "The JSON parameter schema extracted from the Rego policy's metadata. Assignment parameter values are validated against this schema. Supports $select. Read-only.",
           "selectOnly": false,
           "complexType": "microsoft.graph.Json"
         },
         {
           "name": "rule",
           "type": "dynamic",
-          "description": "",
+          "description": "The Rego policy and its computed applicability information.",
           "selectOnly": false,
           "complexType": "microsoft.graph.resourcePolicyRule"
         },
         {
           "name": "uniqueName",
           "type": "string",
-          "description": "",
+          "description": "The immutable unique name and primary key, matching the name in the Rego package. Required in a JSON create request; derived from the package name in a plain-text create request. Must start with an ASCII letter, contain only ASCII letters, digits, or underscores, and have at most 128 characters. The prefixes microsoft and ms (including msft) and the exact names utils and input are reserved, regardless of case. Hyphens and non-ASCII characters aren't allowed.",
           "selectOnly": false
         },
         {
           "name": "version",
           "type": "string",
-          "description": "",
+          "description": "The three-part semantic version extracted from the Rego package name, such as 1.0.0 in package graph.requireapplicationname['1.0.0']. Read-only.",
           "selectOnly": false
         }
       ]
@@ -1503,13 +1612,13 @@
         {
           "name": "lastModifiedDateTime",
           "type": "datetime",
-          "description": "",
+          "description": "The date and time the object was last modified, in ISO 8601 format and UTC. Read-only.",
           "selectOnly": false
         },
         {
           "name": "privilegedReadSetting",
           "type": "dynamic",
-          "description": "",
+          "description": "The customer-owned application configuration for fetchAsPolicy().",
           "selectOnly": false,
           "complexType": "microsoft.graph.privilegedReadSetting"
         }
@@ -1528,63 +1637,74 @@
         {
           "name": "category",
           "type": "string",
-          "description": "",
+          "description": "The functional category extracted from the Rego policy metadata. The default is notSpecified. Supports $filter (eq). Read-only. The possible values are: notSpecified, workloadIdentity, identityAndTenant, privilegedAccess, zeroTrust, agenticIdentity, networkAccess, unknownFutureValue.",
+          "filter": [
+            "eq"
+          ],
           "selectOnly": false
         },
         {
           "name": "createdDateTime",
           "type": "datetime",
-          "description": "",
+          "description": "The date and time the object was created, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).",
+          "filter": [
+            "le",
+            "gt"
+          ],
           "selectOnly": false
         },
         {
           "name": "deletedDateTime",
           "type": "datetime",
-          "description": "",
+          "description": "The date and time the object was deleted, in ISO 8601 format and UTC. Null for an active object. Read-only.",
           "selectOnly": false
         },
         {
           "name": "description",
           "type": "string",
-          "description": "",
+          "description": "The description extracted from the Rego policy metadata. Maximum length is 1,024 characters. Read-only.",
           "selectOnly": false
         },
         {
           "name": "displayName",
           "type": "string",
-          "description": "",
+          "description": "The display name extracted from the Rego policy's metadata.title. Maximum length is 128 characters. Read-only.",
           "selectOnly": false
         },
         {
           "name": "lastModifiedDateTime",
           "type": "datetime",
-          "description": "",
+          "description": "The date and time the object was last modified, in ISO 8601 format and UTC. Read-only. Supports $filter (le, gt).",
+          "filter": [
+            "le",
+            "gt"
+          ],
           "selectOnly": false
         },
         {
           "name": "paramsSchema",
           "type": "dynamic",
-          "description": "",
+          "description": "The JSON parameter schema extracted from the Rego policy's metadata. Assignment parameter values are validated against this schema. Supports $select. Read-only.",
           "selectOnly": false,
           "complexType": "microsoft.graph.Json"
         },
         {
           "name": "rule",
           "type": "dynamic",
-          "description": "",
+          "description": "The Rego policy and its computed applicability information.",
           "selectOnly": false,
           "complexType": "microsoft.graph.resourcePolicyRule"
         },
         {
           "name": "uniqueName",
           "type": "string",
-          "description": "",
+          "description": "The immutable unique name and primary key, matching the name in the Rego package. Required in a JSON create request; derived from the package name in a plain-text create request. Must start with an ASCII letter, contain only ASCII letters, digits, or underscores, and have at most 128 characters. The prefixes microsoft and ms (including msft) and the exact names utils and input are reserved, regardless of case. Hyphens and non-ASCII characters aren't allowed.",
           "selectOnly": false
         },
         {
           "name": "version",
           "type": "string",
-          "description": "",
+          "description": "The three-part semantic version extracted from the Rego package name, such as 1.0.0 in package graph.requireapplicationname['1.0.0']. Read-only.",
           "selectOnly": false
         }
       ]
@@ -3644,6 +3764,15 @@
           "selectOnly": true
         },
         {
+          "name": "isSingleInstance",
+          "type": "bool",
+          "description": "Specifies whether an agentIdentityBlueprint supports a single agent identity per tenant without an agent identity blueprint principal. Defaults to false. Immutable after creation, whether set to true or false. Not nullable. Supports $filter (eq) with the ConsistencyLevel: eventual header and $count=true.",
+          "filter": [
+            "eq"
+          ],
+          "selectOnly": false
+        },
+        {
           "name": "keyCredentials",
           "type": "dynamic",
           "description": "The collection of key credentials associated with the application. Not nullable. Supports $filter (eq, not, ge, le).",
@@ -4560,91 +4689,111 @@
         {
           "name": "apiVersion",
           "type": "string",
-          "description": "",
+          "description": "The Microsoft Graph API version of the request: v1.0 or beta. Supports $filter (eq).",
+          "filter": [
+            "eq"
+          ],
           "selectOnly": false
         },
         {
           "name": "appDisplayName",
           "type": "string",
-          "description": "",
+          "description": "The display name of the calling application, resolved when the event is read rather than stored in the raw event.",
           "selectOnly": false
         },
         {
           "name": "appId",
           "type": "string",
-          "description": "",
+          "description": "The application (client) ID of the caller. Supports $filter (eq).",
+          "filter": [
+            "eq"
+          ],
           "selectOnly": false
         },
         {
           "name": "applicablePoliciesCount",
           "type": "int",
-          "description": "",
+          "description": "The number of policies that applied to the request.",
           "selectOnly": false
         },
         {
           "name": "auditPoliciesCount",
           "type": "int",
-          "description": "",
+          "description": "The number of policies that triggered an audit.",
           "selectOnly": false
         },
         {
           "name": "clientRequestId",
           "type": "string",
-          "description": "",
+          "description": "The optional client-provided correlation ID from the client-request-id header, expressed as a GUID. Supports $filter (eq).",
+          "filter": [
+            "eq"
+          ],
           "selectOnly": false
         },
         {
           "name": "denyPoliciesCount",
           "type": "int",
-          "description": "",
+          "description": "The number of policies that triggered a deny decision.",
           "selectOnly": false
         },
         {
           "name": "durationMs",
           "type": "int",
-          "description": "",
+          "description": "The total request duration, in milliseconds.",
           "selectOnly": false
         },
         {
           "name": "errorPoliciesCount",
           "type": "int",
-          "description": "",
+          "description": "The number of policies with evaluation, applicability, or loading errors.",
           "selectOnly": false
         },
         {
           "name": "evaluatedDateTime",
           "type": "datetime",
-          "description": "",
+          "description": "The date and time of policy evaluation, in UTC. Supports $filter (eq, ge, le) and $orderby. The default sort order is descending.",
+          "filter": [
+            "eq",
+            "ge",
+            "le"
+          ],
           "selectOnly": false
         },
         {
           "name": "evaluatedPoliciesCount",
           "type": "int",
-          "description": "",
+          "description": "The number of policies evaluated.",
           "selectOnly": false
         },
         {
           "name": "location",
           "type": "string",
-          "description": "",
+          "description": "The Azure region or datacenter of the Microsoft Graph instance that served the request.",
           "selectOnly": false
         },
         {
           "name": "operationId",
           "type": "string",
-          "description": "",
+          "description": "The parent operation ID for request correlation, expressed as a GUID. Shared across all child operations of a $batch request. Supports $filter (eq).",
+          "filter": [
+            "eq"
+          ],
           "selectOnly": false
         },
         {
           "name": "policyDecision",
           "type": "string",
-          "description": "",
+          "description": "The net policy decision. The possible values are: deny, none, compliant, unknownFutureValue. The value none indicates errors or non-blocking noncompliance. Use isCompliant and isEnforced in policyDetails to inspect individual policy evaluation results. Supports $filter (eq).",
+          "filter": [
+            "eq"
+          ],
           "selectOnly": false
         },
         {
           "name": "policyDetails",
           "type": "dynamic",
-          "description": "",
+          "description": "The per-policy evaluation results. Not returned by default; request with $select=policyDetails or include policyDetails with other selected properties.",
           "selectOnly": false,
           "collection": true,
           "complexType": "microsoft.graph.policyEvaluationDetail"
@@ -4652,61 +4801,79 @@
         {
           "name": "requestId",
           "type": "string",
-          "description": "",
+          "description": "The server-generated Microsoft Graph request ID, expressed as a GUID, for correlation with directory audit logs and support logs. Supports $filter (eq).",
+          "filter": [
+            "eq"
+          ],
           "selectOnly": false
         },
         {
           "name": "requestMethod",
           "type": "string",
-          "description": "",
+          "description": "The HTTP method of the request, such as GET, POST, PATCH, or DELETE. Supports $filter (eq).",
+          "filter": [
+            "eq"
+          ],
           "selectOnly": false
         },
         {
           "name": "requestUri",
           "type": "string",
-          "description": "",
+          "description": "The Microsoft Graph request URI with personal data redacted. User identifiers, email addresses, and query parameter values are replaced with {redacted}.",
           "selectOnly": false
         },
         {
           "name": "servicePrincipalId",
           "type": "string",
-          "description": "",
+          "description": "The service principal object ID for an app-only request. Supports $filter (eq).",
+          "filter": [
+            "eq"
+          ],
           "selectOnly": false
         },
         {
           "name": "targetResourceId",
           "type": "string",
-          "description": "",
+          "description": "The target resource identifier from the request URI key segment, expressed as a GUID or key=value for an alternate key. Not set when targetResourceName identifies an OData action. Supports $filter (eq).",
+          "filter": [
+            "eq"
+          ],
           "selectOnly": false
         },
         {
           "name": "targetResourceName",
           "type": "string",
-          "description": "",
+          "description": "The resource type short name for a CRUD operation, such as user or application, or the binding type and action name for a bound action, such as application/addKey. Supports $filter (eq).",
+          "filter": [
+            "eq"
+          ],
           "selectOnly": false
         },
         {
           "name": "tenantId",
           "type": "string",
-          "description": "",
+          "description": "The Microsoft Entra tenant ID of the organization that owns the resource, expressed as a GUID.",
           "selectOnly": false
         },
         {
           "name": "totalFetchDurationMs",
           "type": "int",
-          "description": "",
+          "description": "The time spent on side-channel Microsoft Graph reads during evaluation, in milliseconds. This metric isn't currently populated.",
           "selectOnly": false
         },
         {
           "name": "totalPolicyEvaluationDurationMs",
           "type": "int",
-          "description": "",
+          "description": "The end-to-end policy evaluation time, including side-channel reads, in milliseconds.",
           "selectOnly": false
         },
         {
           "name": "userId",
           "type": "string",
-          "description": "",
+          "description": "The user object ID for a delegated request. Supports $filter (eq).",
+          "filter": [
+            "eq"
+          ],
           "selectOnly": false
         }
       ]
@@ -6323,6 +6490,13 @@
           "selectOnly": false
         },
         {
+          "name": "channelMigrationDetails",
+          "type": "dynamic",
+          "description": "",
+          "selectOnly": false,
+          "complexType": "microsoft.graph.chatToChannelMigrationDetails"
+        },
+        {
           "name": "chatType",
           "type": "string",
           "description": "Specifies the type of chat. The possible values are: group, oneOnOne, meeting, unknownFutureValue.",
@@ -7873,6 +8047,13 @@
           "type": "string",
           "description": "The unique identifier for an entity. Read-only.",
           "selectOnly": false
+        },
+        {
+          "name": "billingInstrument",
+          "type": "dynamic",
+          "description": "The complete provisioning target for pay-as-you-go billing. Optional at creation; omission\npreserves the existing billing behavior. A supplied object must contain all three billing\ncoordinates. Null, empty, and partial objects do not select defaults or clear the instrument.\nApplies only when the resulting billingMethods includes payAsYouGo; otherwise the coordinates\nare ignored after schema validation. Required when PATCH changes stored funding from\nnon-pay-as-you-go to pay-as-you-go, including combined prepaid and pay-as-you-go funding.\nSupplying this object does not define a partial-update or already-pay-as-you-go replacement API.",
+          "selectOnly": false,
+          "complexType": "microsoft.graph.costManagementBillingInstrument"
         },
         {
           "name": "billingMethods",
@@ -15568,6 +15749,12 @@
           "selectOnly": false
         },
         {
+          "name": "googleEnterpriseId",
+          "type": "string",
+          "description": "The Google enterprise identifier associated with the tenant's Managed Google Play binding. Read-only.",
+          "selectOnly": false
+        },
+        {
           "name": "lastAppSyncDateTime",
           "type": "datetime",
           "description": "Last completion time for app sync",
@@ -18300,6 +18487,12 @@
           "name": "templateFamily",
           "type": "string",
           "description": "TemplateFamily for this template. The possible values are: none, endpointSecurityAntivirus, endpointSecurityDiskEncryption, endpointSecurityFirewall, endpointSecurityEndpointDetectionAndResponse, endpointSecurityAttackSurfaceReduction, endpointSecurityAccountProtection, endpointSecurityApplicationControl, endpointSecurityEndpointPrivilegeManagement, enrollmentConfiguration, appQuietTime, baseline, unknownFutureValue, deviceConfigurationScripts, deviceConfigurationPolicies, windowsOsRecoveryPolicies, companyPortal.",
+          "selectOnly": false
+        },
+        {
+          "name": "templatePublisher",
+          "type": "string",
+          "description": "Indicates the publisher of the template.",
           "selectOnly": false
         },
         {
@@ -34074,6 +34267,38 @@
       ]
     },
     {
+      "name": "directory_recovery_configuration",
+      "path": "directory/recovery/configuration",
+      "entityType": "microsoft.graph.entraRecoveryServices.recoveryConfiguration",
+      "description": "Represents the tenant's Microsoft Entra Backup and Recovery configuration.",
+      "docsUrl": "https://learn.microsoft.com/graph/api/resources/entrarecoveryservices.recoveryconfiguration?view=graph-rest-beta",
+      "single": true,
+      "permissions": [
+        "EntraBackup.Read.All"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "The unique identifier for an entity. Read-only.",
+          "selectOnly": false
+        },
+        {
+          "name": "lastModifiedDateTime",
+          "type": "datetime",
+          "description": "",
+          "selectOnly": false
+        },
+        {
+          "name": "premiumPlan",
+          "type": "dynamic",
+          "description": "",
+          "selectOnly": false,
+          "complexType": "microsoft.graph.entraRecoveryServices.premiumPlanConfiguration"
+        }
+      ]
+    },
+    {
       "name": "directory_recovery_jobs",
       "path": "directory/recovery/jobs",
       "entityType": "microsoft.graph.entraRecoveryServices.recoveryJobBase",
@@ -34103,6 +34328,12 @@
           "name": "jobStartDateTime",
           "type": "datetime",
           "description": "The date and time when the job started.",
+          "selectOnly": false
+        },
+        {
+          "name": "servicePlan",
+          "type": "string",
+          "description": "The service-assigned plan used to process this recovery job. This property is always returned.",
           "selectOnly": false
         },
         {
@@ -34187,6 +34418,12 @@
           "name": "createdDateTime",
           "type": "datetime",
           "description": "The date and time when the snapshot was created.",
+          "selectOnly": false
+        },
+        {
+          "name": "servicePlan",
+          "type": "string",
+          "description": "The service-assigned snapshot service plan. This property is always returned.",
           "selectOnly": false
         },
         {
@@ -40495,6 +40732,14 @@
           "selectOnly": false
         },
         {
+          "name": "resourceRoleRiskAnalysisResults",
+          "type": "dynamic",
+          "description": "Risk analysis results grouped by resource role for this request. Inclusion depends on the caller and read operation. Read-only. Not nullable when included.",
+          "selectOnly": false,
+          "collection": true,
+          "complexType": "microsoft.graph.resourceRoleRiskAnalysisResult"
+        },
+        {
           "name": "schedule",
           "type": "dynamic",
           "description": "The range of dates that access is to be assigned to the requestor. Read-only.",
@@ -41203,6 +41448,14 @@
           "type": "string",
           "description": "One of UserAdd, UserExtend, UserUpdate, UserRemove, AdminAdd, AdminRemove, ApproverRemove, or SystemRemove. A request from the user has a requestType of UserAdd, UserUpdate, or UserRemove. Read-only.",
           "selectOnly": false
+        },
+        {
+          "name": "resourceRoleRiskAnalysisResults",
+          "type": "dynamic",
+          "description": "Risk analysis results grouped by resource role for this request. Inclusion depends on the caller and read operation. Read-only. Not nullable when included.",
+          "selectOnly": false,
+          "collection": true,
+          "complexType": "microsoft.graph.resourceRoleRiskAnalysisResult"
         },
         {
           "name": "schedule",
@@ -43155,6 +43408,12 @@
         },
         {
           "name": "agentPlatform",
+          "type": "string",
+          "description": "",
+          "selectOnly": false
+        },
+        {
+          "name": "agentTypeId",
           "type": "string",
           "description": "",
           "selectOnly": false
@@ -47376,7 +47635,7 @@
         {
           "name": "trafficForwardingType",
           "type": "string",
-          "description": "Traffic type for forwarding policy. The possible values are: m365, internet, private.",
+          "description": "Traffic type for forwarding policy. The possible values are: m365, internet, private, unknownFutureValue, entra. Use the Prefer: include-unknown-enum-members request header to get the following value or values in this evolvable enum: entra.",
           "selectOnly": false
         }
       ]
@@ -48551,6 +48810,55 @@
           "description": "The validity period of the certificate, including start and end dates.",
           "selectOnly": false,
           "complexType": "microsoft.graph.networkaccess.validityDate"
+        }
+      ]
+    },
+    {
+      "name": "networkAccess_webFilteringPolicies",
+      "path": "networkAccess/webFilteringPolicies",
+      "entityType": "microsoft.graph.networkaccess.webFilteringPolicy",
+      "description": "",
+      "docsUrl": "https://learn.microsoft.com/graph/api/resources/networkaccess.webfilteringpolicy?view=graph-rest-beta",
+      "permissions": [
+        "NetworkAccess.Read.All"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "The unique identifier for an entity. Read-only.",
+          "selectOnly": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "Description.",
+          "selectOnly": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Policy name.",
+          "selectOnly": false
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "description": "Version.",
+          "selectOnly": false
+        },
+        {
+          "name": "lastModifiedDateTime",
+          "type": "datetime",
+          "description": "The date and time when the web filtering policy was last modified. Read-only.",
+          "selectOnly": false
+        },
+        {
+          "name": "settings",
+          "type": "dynamic",
+          "description": "The default settings for the web filtering policy.",
+          "selectOnly": false,
+          "complexType": "microsoft.graph.networkaccess.webFilteringPolicySettings"
         }
       ]
     },
@@ -50142,6 +50450,31 @@
           "description": "Restrictions that apply to an application or service principal object.",
           "selectOnly": false,
           "complexType": "microsoft.graph.customAppManagementConfiguration"
+        }
+      ]
+    },
+    {
+      "name": "policies_authenticationFeatureTogglePolicy",
+      "path": "policies/authenticationFeatureTogglePolicy",
+      "entityType": "microsoft.graph.authenticationFeatureTogglePolicy",
+      "description": "One server-owned tenant policy with named feature settings, accessed through the unkeyed authenticationFeatureTogglePolicy singleton.",
+      "docsUrl": "https://learn.microsoft.com/graph/api/resources/authenticationfeaturetogglepolicy?view=graph-rest-beta",
+      "single": true,
+      "permissions": [
+        "Policy.Read.AuthFeatureToggle"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "The unique identifier for an entity. Read-only.",
+          "selectOnly": false
+        },
+        {
+          "name": "kerberosChannelBinding",
+          "type": "string",
+          "description": "The tenant-wide Kerberos channel-binding enforcement state. Returned by default. When no tenant override exists, the value is notConfigured. Setting this property to notConfigured resets the override to the Microsoft Entra service baseline. Not nullable.",
+          "selectOnly": false
         }
       ]
     },
@@ -52320,6 +52653,12 @@
           "selectOnly": false
         },
         {
+          "name": "holdJobsForSecureRelease",
+          "type": "bool",
+          "description": "Indicates whether print jobs that are sent to this printer share are held in the cloud until a user releases them at the printer.",
+          "selectOnly": false
+        },
+        {
           "name": "viewPoint",
           "type": "dynamic",
           "description": "More data for a printer share as viewed by the signed-in user.",
@@ -52427,9 +52766,101 @@
           "selectOnly": false
         },
         {
+          "name": "printerProvidedReleaseSupport",
+          "type": "dynamic",
+          "description": "The secure release capabilities that the physical printer reports as supported. Read-only.",
+          "selectOnly": false,
+          "complexType": "microsoft.graph.printerProvidedReleaseSupport"
+        },
+        {
           "name": "registeredDateTime",
           "type": "datetime",
           "description": "The DateTimeOffset when the printer was registered. Read-only.",
+          "selectOnly": false
+        }
+      ]
+    },
+    {
+      "name": "print_pullPrintPrinters",
+      "path": "print/pullPrintPrinters",
+      "entityType": "microsoft.graph.pullPrintPrinter",
+      "description": "",
+      "docsUrl": "https://learn.microsoft.com/graph/api/resources/pullprintprinter?view=graph-rest-beta",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "The unique identifier for an entity. Read-only.",
+          "selectOnly": false
+        },
+        {
+          "name": "capabilities",
+          "type": "dynamic",
+          "description": "The capabilities of the printer/printerShare.",
+          "selectOnly": false,
+          "complexType": "microsoft.graph.printerCapabilities"
+        },
+        {
+          "name": "defaults",
+          "type": "dynamic",
+          "description": "The default print settings of printer/printerShare.",
+          "selectOnly": false,
+          "complexType": "microsoft.graph.printerDefaults"
+        },
+        {
+          "name": "displayName",
+          "type": "string",
+          "description": "The name of the printer/printerShare.",
+          "selectOnly": false
+        },
+        {
+          "name": "isAcceptingJobs",
+          "type": "bool",
+          "description": "Specifies whether the printer/printerShare is currently accepting new print jobs.",
+          "selectOnly": false
+        },
+        {
+          "name": "location",
+          "type": "dynamic",
+          "description": "The physical and/or organizational location of the printer/printerShare.",
+          "selectOnly": false,
+          "complexType": "microsoft.graph.printerLocation"
+        },
+        {
+          "name": "manufacturer",
+          "type": "string",
+          "description": "The manufacturer of the printer/printerShare.",
+          "selectOnly": false
+        },
+        {
+          "name": "model",
+          "type": "string",
+          "description": "The model name of the printer/printerShare.",
+          "selectOnly": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "",
+          "selectOnly": false
+        },
+        {
+          "name": "status",
+          "type": "dynamic",
+          "description": "The processing status of the printer/printerShare, including any errors.",
+          "selectOnly": false,
+          "complexType": "microsoft.graph.printerStatus"
+        },
+        {
+          "name": "includeAllPrinters",
+          "type": "bool",
+          "description": "Indicates whether every printer in the tenant is automatically a member of this pull print printer. When true, the printers collection doesn't need to be managed explicitly.",
+          "selectOnly": false
+        },
+        {
+          "name": "registeredDateTime",
+          "type": "datetime",
+          "description": "The date and time when the pull print printer was registered. Read-only. The timestamp type represents date and time information using ISO 8601 format and is always in UTC. For example, midnight UTC on Jan 1, 2024, is 2024-01-01T00:00:00Z.",
           "selectOnly": false
         }
       ]
@@ -52536,6 +52967,12 @@
           "name": "createdDateTime",
           "type": "datetime",
           "description": "The DateTimeOffset when the printer share was created. Read-only.",
+          "selectOnly": false
+        },
+        {
+          "name": "holdJobsForSecureRelease",
+          "type": "bool",
+          "description": "Indicates whether print jobs that are sent to this printer share are held in the cloud until a user releases them at the printer.",
           "selectOnly": false
         },
         {
@@ -54380,7 +54817,7 @@
         {
           "name": "alertType",
           "type": "string",
-          "description": "Indicates the type of alert. The possible values are: unknown, mfaSignInFailure, managedDeviceSignInFailure, compliantDeviceSignInFailure, unknownFutureValue, conditionalAccessBlockedSignIn, samlSignInFailure, internetAppBlockedByPolicy, privateAppBlockedByConnector, remoteNetworkTunnelConnectivity, remoteNetworkBgpConnectivity. Use the Prefer: include-unknown-enum-members request header to get the following value or values in this evolvable enum: conditionalAccessBlockedSignIn, samlSignInFailure, internetAppBlockedByPolicy, privateAppBlockedByConnector, remoteNetworkTunnelConnectivity, remoteNetworkBgpConnectivity. Supports $filter (eq).",
+          "description": "Indicates the type of alert. The possible values are: unknown, mfaSignInFailure, managedDeviceSignInFailure, compliantDeviceSignInFailure, unknownFutureValue, conditionalAccessBlockedSignIn, samlSignInFailure, internetAppBlockedByPolicy, privateAppBlockedByConnector, remoteNetworkTunnelConnectivity, remoteNetworkBgpConnectivity, agentIdAutonomousSignInFailure, agentIdInteractiveSignInFailure. Use the Prefer: include-unknown-enum-members request header to get the following value or values in this evolvable enum: conditionalAccessBlockedSignIn, samlSignInFailure, internetAppBlockedByPolicy, privateAppBlockedByConnector, remoteNetworkTunnelConnectivity, remoteNetworkBgpConnectivity, agentIdAutonomousSignInFailure, agentIdInteractiveSignInFailure. Supports $filter (eq).",
           "filter": [
             "eq"
           ],
@@ -54415,7 +54852,7 @@
         {
           "name": "scenario",
           "type": "string",
-          "description": "The area being monitored on the system that is emitting the source signals. The possible values are: unknown, mfa, devices, unknownFutureValue, conditionalAccess, saml, gsa. Use the Prefer: include-unknown-enum-members request header to get the following value or values in this evolvable enum: conditionalAccess, saml, gsa.",
+          "description": "The area being monitored on the system that is emitting the source signals. The possible values are: unknown, mfa, devices, unknownFutureValue, conditionalAccess, saml, gsa, agentId. Use the Prefer: include-unknown-enum-members request header to get the following value or values in this evolvable enum: conditionalAccess, saml, gsa, agentId.",
           "selectOnly": false
         },
         {
@@ -60546,7 +60983,7 @@
         {
           "name": "description",
           "type": "string",
-          "description": "Only on security.caseManagement.exposureCase, security.caseManagement.genericCase. The description of the generic case. Supports $filter.",
+          "description": "Only on security.caseManagement.exposureCase, security.caseManagement.genericCase, security.caseManagement.incidentCase. The description of the generic case. Supports $filter.",
           "selectOnly": false,
           "derived": true
         },
@@ -61929,6 +62366,106 @@
           "description": "",
           "selectOnly": false,
           "complexType": "microsoft.graph.securityVendorInformation"
+        }
+      ]
+    },
+    {
+      "name": "security_huntingSavedFunctions",
+      "path": "security/huntingSavedFunctions",
+      "entityType": "microsoft.graph.security.huntingSavedFunction",
+      "description": "",
+      "docsUrl": "https://learn.microsoft.com/graph/api/resources/security-huntingsavedfunction?view=graph-rest-beta",
+      "permissions": [
+        "ThreatHunting.Read.All"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "The unique identifier for an entity. Read-only.",
+          "selectOnly": false
+        },
+        {
+          "name": "body",
+          "type": "string",
+          "description": "",
+          "selectOnly": false
+        },
+        {
+          "name": "createdBy",
+          "type": "string",
+          "description": "",
+          "selectOnly": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "",
+          "selectOnly": false
+        },
+        {
+          "name": "functionType",
+          "type": "string",
+          "description": "",
+          "selectOnly": false
+        },
+        {
+          "name": "inputParameters",
+          "type": "dynamic",
+          "description": "",
+          "selectOnly": false,
+          "collection": true,
+          "complexType": "microsoft.graph.security.huntingSchemaFunctionParameter"
+        },
+        {
+          "name": "isReadOnly",
+          "type": "bool",
+          "description": "",
+          "selectOnly": false
+        },
+        {
+          "name": "isShared",
+          "type": "bool",
+          "description": "",
+          "selectOnly": false
+        },
+        {
+          "name": "lastModifiedBy",
+          "type": "string",
+          "description": "",
+          "selectOnly": false
+        },
+        {
+          "name": "lastModifiedDateTime",
+          "type": "datetime",
+          "description": "",
+          "selectOnly": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "",
+          "selectOnly": false
+        },
+        {
+          "name": "outputColumns",
+          "type": "dynamic",
+          "description": "",
+          "selectOnly": false,
+          "collection": true,
+          "complexType": "microsoft.graph.security.huntingSchemaTableColumn"
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "description": "",
+          "selectOnly": false
+        },
+        {
+          "name": "resourceId",
+          "type": "string",
+          "description": "",
+          "selectOnly": false
         }
       ]
     },
@@ -66580,7 +67117,14 @@
         {
           "name": "agentIdentityBlueprintId",
           "type": "string",
-          "description": "Only on agentIdentity. The appId of the agent identity blueprint that defines the configuration for this agent identity.",
+          "description": "Only on agentIdentity. The appId of the agent identity blueprint that defines the configuration for this agent identity. For a CIMD-backed identity, this value is derived from the CIMD URL; creating the identity doesn't create a separate agent identity blueprint object.",
+          "selectOnly": false,
+          "derived": true
+        },
+        {
+          "name": "clientIdMetadataDocumentUrl",
+          "type": "string",
+          "description": "Only on agentIdentity. The canonical HTTPS URL of the client ID metadata document (CIMD) that identifies this agent identity. Set when creating a CIMD-backed agent identity; can't be changed afterward. The URL must be absolute, include a host and a path with no . or .. segments, and contain no user information, query, or fragment. An explicit port is allowed and preserved; URLs that differ only by an explicit port are distinct. Microsoft Entra ID validates and canonicalizes the URL but doesn't retrieve the document. Supports $filter (eq) with $count=true and the ConsistencyLevel header set to eventual.",
           "selectOnly": false,
           "derived": true
         },
@@ -66592,30 +67136,44 @@
           "derived": true
         },
         {
+          "name": "hasClientIdMetadataDocument",
+          "type": "bool",
+          "description": "Only on agentIdentity. true if this agent identity is backed by a client ID metadata document (CIMD); otherwise, false. Read-only. Not nullable. If the service returns null, Microsoft Graph returns false. Supports $filter (eq) with $count=true and the ConsistencyLevel header set to eventual.",
+          "selectOnly": false,
+          "derived": true
+        },
+        {
+          "name": "instanceMode",
+          "type": "string",
+          "description": "Only on agentIdentity. The topology used when the agent identity was created. Immutable after creation. Not nullable. Defaults to multiInstance when no stored value exists, including for agent identities created before this property was introduced. Supports $filter (eq) with the ConsistencyLevel: eventual header and $count=true.",
+          "selectOnly": false,
+          "derived": true
+        },
+        {
           "name": "lifecyclePolicyComplianceState",
           "type": "string",
-          "description": "Only on agentIdentity, agentIdentityBlueprintPrincipal.",
+          "description": "Only on agentIdentity, agentIdentityBlueprintPrincipal. The current lifecycle policy compliance state of the agent identity. Read-only. Returned only on $select.",
           "selectOnly": false,
           "derived": true
         },
         {
           "name": "lifecyclePolicyComplianceStateLastModifiedDateTime",
           "type": "datetime",
-          "description": "Only on agentIdentity, agentIdentityBlueprintPrincipal.",
+          "description": "Only on agentIdentity, agentIdentityBlueprintPrincipal. The date and time when the lifecycle policy compliance state was last updated. Read-only. Returned only on $select.",
           "selectOnly": false,
           "derived": true
         },
         {
           "name": "lifecyclePolicyComplianceStateReason",
           "type": "string",
-          "description": "Only on agentIdentity, agentIdentityBlueprintPrincipal.",
+          "description": "Only on agentIdentity, agentIdentityBlueprintPrincipal. The reason for the current lifecycle policy compliance state. Read-only. Returned only on $select.",
           "selectOnly": false,
           "derived": true
         },
         {
           "name": "lifecyclePolicyNonComplianceDisablementDateTime",
           "type": "datetime",
-          "description": "Only on agentIdentity, agentIdentityBlueprintPrincipal.",
+          "description": "Only on agentIdentity, agentIdentityBlueprintPrincipal. The date and time when the agent identity was disabled because it was noncompliant with a lifecycle policy. Nullable. Read-only. Returned only on $select.",
           "selectOnly": false,
           "derived": true
         },
@@ -78796,7 +79354,7 @@
         "name": "result",
         "type": "string",
         "collection": false,
-        "description": "Indicates the result of the CA policy that was triggered. The possible values are: success, failure, notApplied (policy isn't applied because policy conditions weren't met), notEnabled (this is due to the policy in a disabled state), unknown, unknownFutureValue, reportOnlySuccess, reportOnlyFailure, reportOnlyNotApplied, reportOnlyInterrupted, notAppliedAllAppsExclusion, reportOnlyNotAppliedAllAppsExclusion. Use the Prefer: include-unknown-enum-members request header to get the following values in this evolvable enum: reportOnlySuccess, reportOnlyFailure, reportOnlyNotApplied, reportOnlyInterrupted, notAppliedAllAppsExclusion, reportOnlyNotAppliedAllAppsExclusion. The notAppliedAllAppsExclusion and reportOnlyNotAppliedAllAppsExclusion values indicate that an enabled all-apps exclusion skipped an enabled policy or a report-only policy, respectively. In these values, reportOnly refers to the policy's mode, not the exclusion's mode. If the exclusion itself is in report-only mode, policy evaluation continues normally and neither exclusion-specific result applies."
+        "description": "Indicates the result of the CA policy that was triggered. The possible values are: success, failure, notApplied (policy isn't applied because policy conditions weren't met), notEnabled (this is due to the policy in a disabled state), unknown, unknownFutureValue, reportOnlySuccess, reportOnlyFailure, reportOnlyNotApplied, reportOnlyInterrupted, notAppliedAllAppsExclusion, reportOnlyNotAppliedAllAppsExclusion, notEnoughInformation. Use the Prefer: include-unknown-enum-members request header to get the following values in this evolvable enum: reportOnlySuccess, reportOnlyFailure, reportOnlyNotApplied, reportOnlyInterrupted, notAppliedAllAppsExclusion, reportOnlyNotAppliedAllAppsExclusion, notEnoughInformation. The notAppliedAllAppsExclusion and reportOnlyNotAppliedAllAppsExclusion values indicate that an enabled all-apps exclusion skipped an enabled policy or a report-only policy, respectively. In these values, reportOnly refers to the policy's mode, not the exclusion's mode. If the exclusion itself is in report-only mode, policy evaluation continues normally and neither exclusion-specific result applies. The notEnoughInformation value indicates that evaluation of an enabled policy lacked enough information to determine whether the policy applied. Unlike notApplied, failure, or notEnabled, it isn't a definitive applicability, evaluation, or policy-state result. This value is independent of recovery, isn't a final sign-in outcome, and doesn't change policy enforcement. Condition details remain available when provided."
       },
       {
         "name": "sessionControlsNotSatisfied",
@@ -80041,6 +80599,12 @@
         "type": "string",
         "collection": false,
         "description": "Name of the resource type."
+      },
+      {
+        "name": "resourceVersion",
+        "type": "int",
+        "collection": false,
+        "description": "The processing framework for this resource. A missing value or 0 identifies a DSC-based resource; 1 identifies a V2-framework resource. Set this property to 1 for resources that require the V2 framework."
       }
     ],
     "microsoft.graph.blastRadiusRisk": [
@@ -80622,6 +81186,20 @@
         "description": "The specific word that the student found challenging during the reading session."
       }
     ],
+    "microsoft.graph.channelIdentity": [
+      {
+        "name": "channelId",
+        "type": "string",
+        "collection": false,
+        "description": "The identity of the channel in which the message was posted."
+      },
+      {
+        "name": "teamId",
+        "type": "string",
+        "collection": false,
+        "description": "The identity of the team in which the message was posted."
+      }
+    ],
     "microsoft.graph.chatInfo": [
       {
         "name": "messageId",
@@ -80648,6 +81226,28 @@
         "type": "bool",
         "collection": false,
         "description": "Indicates whether only text is allowed in the meeting chat. Optional."
+      }
+    ],
+    "microsoft.graph.chatToChannelMigrationDetails": [
+      {
+        "name": "initiator",
+        "type": "dynamic",
+        "collection": false,
+        "complexType": "microsoft.graph.identitySet",
+        "description": ""
+      },
+      {
+        "name": "migratedAtDateTime",
+        "type": "datetime",
+        "collection": false,
+        "description": ""
+      },
+      {
+        "name": "targetChannel",
+        "type": "dynamic",
+        "collection": false,
+        "complexType": "microsoft.graph.channelIdentity",
+        "description": ""
       }
     ],
     "microsoft.graph.chatViewpoint": [
@@ -81862,7 +82462,7 @@
         "name": "userSettingsPersistenceStorageSizeCategory",
         "type": "string",
         "collection": false,
-        "description": "Indicates the storage size for persisting user application settings. The possible values are: fourGB, eightGB, sixteenGB, thirtyTwoGB, sixtyFourGB, unknownFutureValue. The default value is fourGB."
+        "description": "Indicates the storage size for persisting user application settings. The possible values are: fourGB, eightGB, sixteenGB, thirtyTwoGB, sixtyFourGB, unknownFutureValue. The default value is fourGB. This property is deprecated. After December 11, 2026, don't set the storage size through the userSettingsPersistenceConfiguration property of cloudPcProvisioningPolicy. Instead, update the userSettingsPersistenceDetail relationship of cloudPcProvisioningPolicyAssignment, and set the allocatedStorageSizeCategory property of cloudPcStorageConfiguration."
       }
     ],
     "microsoft.graph.cloudPcWindowsSetting": [
@@ -82436,7 +83036,7 @@
         "name": "builtInControls",
         "type": "string",
         "collection": true,
-        "description": "List of values of built-in controls required by the policy. Possible values: block, mfa, compliantDevice, domainJoinedDevice, approvedApplication, compliantApplication, passwordChange, unknownFutureValue, riskRemediation. Use the Prefer: include-unknown-enum-members request header to get the following value in this evolvable enum: riskRemediation."
+        "description": "List of values of built-in controls required by the policy. Possible values: block, mfa, compliantDevice, domainJoinedDevice, approvedApplication, compliantApplication, passwordChange, unknownFutureValue, riskRemediation, verifiedID. Use the Prefer: include-unknown-enum-members request header to get the following values in this evolvable enum: riskRemediation, verifiedID."
       },
       {
         "name": "customAuthenticationFactors",
@@ -82951,6 +83551,38 @@
         "type": "string",
         "collection": false,
         "description": "Resource within the application segment for which CORS permissions are granted. / grants permission for whole app segment."
+      }
+    ],
+    "microsoft.graph.costManagementBillingInstrument": [
+      {
+        "name": "billingRegion",
+        "type": "string",
+        "collection": false,
+        "description": "A supported Neptune billing-geography key, such as UnitedStates, not an arbitrary Azure\nregion name. Required whenever a billingInstrument object is supplied; no default is selected."
+      },
+      {
+        "name": "billingResourceGroup",
+        "type": "string",
+        "collection": false,
+        "description": "The Azure resource group in which the service provisions the billing resource.\nRequired whenever a billingInstrument object is supplied; no default is selected."
+      },
+      {
+        "name": "billingResourceId",
+        "type": "string",
+        "collection": false,
+        "description": "The full Azure Resource Manager ID of the Microsoft.PowerPlatform/accounts resource\ngenerated by the service, in the form\n/subscriptions/{subscriptionId}/resourceGroups/{resourceGroup}/providers/Microsoft.PowerPlatform/accounts/{accountName}.\nRead-only; available after the billing resource is provisioned. Not an existing-account\nattachment selector or a Microsoft.Billing/billingAccounts identifier."
+      },
+      {
+        "name": "billingSubscriptionId",
+        "type": "string",
+        "collection": false,
+        "description": "The Azure subscription identifier in which the service provisions the billing resource.\nRequired whenever a billingInstrument object is supplied."
+      },
+      {
+        "name": "provisioningStatus",
+        "type": "string",
+        "collection": false,
+        "description": "Service-reported provisioning status of the Microsoft.PowerPlatform/accounts Azure resource.\nRead-only; reported from the tracked ARM/account provisioning lifecycle of the same billing\ninstrument as these coordinates and billingResourceId. Never inferred from policy status,\nresource ID presence, or acceptance of an ARM deployment. A disabled policy may have a\nbilling instrument whose resource provisioning succeeded. Pending instrument metadata must\nnot be mixed with a different active instrument. Omitted when provisioning status is\nunavailable or unrecorded; absence does not indicate success.\nRead through the existing policy GET operation."
       }
     ],
     "microsoft.graph.costManagementQuantity": [
@@ -83765,6 +84397,12 @@
         "type": "string",
         "collection": true,
         "description": "Collection of blocked Skus."
+      },
+      {
+        "name": "isServerEnrollmentBlocked",
+        "type": "bool",
+        "collection": false,
+        "description": "Block servers from enrolling"
       },
       {
         "name": "osMaximumVersion",
@@ -85418,6 +86056,20 @@
         "description": "Optional. The group associated with this action."
       }
     ],
+    "microsoft.graph.entraRecoveryServices.premiumPlanConfiguration": [
+      {
+        "name": "enabledDateTime",
+        "type": "datetime",
+        "collection": false,
+        "description": ""
+      },
+      {
+        "name": "status",
+        "type": "string",
+        "collection": false,
+        "description": ""
+      }
+    ],
     "microsoft.graph.entraRecoveryServices.recoveryJobFilteringCriteriaBase": [],
     "microsoft.graph.errorDetail": [
       {
@@ -85811,13 +86463,13 @@
         "name": "durationMs",
         "type": "int",
         "collection": false,
-        "description": ""
+        "description": "The duration of the read, in milliseconds."
       },
       {
         "name": "path",
         "type": "string",
         "collection": false,
-        "description": ""
+        "description": "The Microsoft Graph path of the side-channel read."
       }
     ],
     "microsoft.graph.fido2KeyRestrictions": [
@@ -90048,6 +90700,16 @@
         "description": "The unique name that is associated with the web category."
       }
     ],
+    "microsoft.graph.networkaccess.webFilteringAction": [],
+    "microsoft.graph.networkaccess.webFilteringPolicySettings": [
+      {
+        "name": "defaultAction",
+        "type": "dynamic",
+        "collection": false,
+        "complexType": "microsoft.graph.networkaccess.webFilteringAction",
+        "description": "The action to apply to web traffic that does not match any rule in the policy."
+      }
+    ],
     "microsoft.graph.nistClassification": [
       {
         "name": "category",
@@ -92143,19 +92805,19 @@
         "name": "includeDerivedTypes",
         "type": "bool",
         "collection": false,
-        "description": ""
+        "description": "Indicates whether applicability includes derived resource types. The default is true for resource targets. Action targets use exact matching; omit includeDerivedTypes from the metadata selector for action targets. Read-only."
       },
       {
         "name": "operations",
         "type": "string",
         "collection": false,
-        "description": ""
+        "description": "The operations extracted from metadata.selector.operations. Specify at least one of create, updateOrUpsert, delete, or invokeAction in the selector; use invokeAction for action targets. This flagged enumeration allows multiple members to be selected simultaneously. The possible values are: create, updateOrUpsert, delete, invokeAction, unknownFutureValue. Read-only."
       },
       {
         "name": "resourceName",
         "type": "string",
         "collection": false,
-        "description": ""
+        "description": "The entity type name or fully qualified action name extracted from metadata.selector.resourceName, such as microsoft.graph.application or microsoft.graph.application/microsoft.graph.addPassword. Supports $filter (eq) through rule/appliesTo/resourceName on policy definitions. Read-only."
       }
     ],
     "microsoft.graph.policyEvaluationDetail": [
@@ -92163,74 +92825,74 @@
         "name": "applicabilityEvaluationError",
         "type": "string",
         "collection": false,
-        "description": ""
+        "description": "The applicability check error, if any, truncated to 256 characters."
       },
       {
         "name": "appliedPolicyEffects",
         "type": "string",
         "collection": false,
-        "description": ""
+        "description": "The single effect applied by the policy. The possible values are: compliant, deny, unknownFutureValue."
       },
       {
         "name": "assignedPolicyDisplayName",
         "type": "string",
         "collection": false,
-        "description": ""
+        "description": "The display name of the assigned policy."
       },
       {
         "name": "assignmentUniqueName",
         "type": "string",
         "collection": false,
-        "description": ""
+        "description": "The unique name of the policy assignment."
       },
       {
         "name": "evaluationError",
         "type": "string",
         "collection": false,
-        "description": ""
+        "description": "The effect evaluation error, if any, truncated to 256 characters."
       },
       {
         "name": "fetchDetails",
         "type": "dynamic",
         "collection": true,
         "complexType": "microsoft.graph.fetchDetail",
-        "description": ""
+        "description": "The details of side-channel Microsoft Graph reads performed during evaluation. Currently emitted as an empty collection."
       },
       {
         "name": "isApplicable",
         "type": "bool",
         "collection": false,
-        "description": ""
+        "description": "When true, the policy applies to the request. Not nullable."
       },
       {
         "name": "isCompliant",
         "type": "bool",
         "collection": false,
-        "description": ""
+        "description": "When true, the request complies with the policy. Not nullable."
       },
       {
         "name": "isEnforced",
         "type": "bool",
         "collection": false,
-        "description": ""
+        "description": "When true, the policy assignment uses the Enforce enforcement mode. This value doesn't indicate whether the request was denied. Not nullable."
       },
       {
         "name": "policyLoadingError",
         "type": "string",
         "collection": false,
-        "description": ""
+        "description": "The policy loading error, if any, truncated to 256 characters."
       },
       {
         "name": "policyMessage",
         "type": "string",
         "collection": false,
-        "description": ""
+        "description": "The policy message, such as a deny reason, truncated to 256 characters."
       },
       {
         "name": "policyVersion",
         "type": "string",
         "collection": false,
-        "description": ""
+        "description": "The version of the policy, in major.minor.patch format."
       }
     ],
     "microsoft.graph.positiveReinforcementNotification": [
@@ -92828,6 +93490,20 @@
         "description": ""
       }
     ],
+    "microsoft.graph.printerProvidedReleaseSupport": [
+      {
+        "name": "isPullPrintEnabled",
+        "type": "bool",
+        "collection": false,
+        "description": "Indicates whether the physical printer supports pull printing using printer-provided job release methods."
+      },
+      {
+        "name": "jobReleaseMethods",
+        "type": "string",
+        "collection": false,
+        "description": "The release methods that the physical printer supports. This flagged enumeration allows multiple members to be selected simultaneously, and multiple methods are returned as a comma-separated string, such as badge,biometrics. The possible values are: none, unknown, badge, biometrics, usernamePassword, unknownFutureValue. The member none indicates that the printer doesn't support a device-provided release method, and unknown indicates that the method isn't known. unknownFutureValue is the sentinel for unrecognized future enumeration values."
+      }
+    ],
     "microsoft.graph.printerShareViewpoint": [
       {
         "name": "lastUsedDateTime",
@@ -92928,7 +93604,7 @@
         "name": "appId",
         "type": "string",
         "collection": false,
-        "description": ""
+        "description": "The customer-owned application's client ID used for fetchAsPolicy() calls. Setting this value activates privileged reads for the tenant. When absent or null, privileged reads are disabled and fetchAsPolicy() fails with HTTP 403."
       }
     ],
     "microsoft.graph.process": [
@@ -94482,13 +95158,13 @@
         "type": "dynamic",
         "collection": false,
         "complexType": "microsoft.graph.policyAppliesTo",
-        "description": ""
+        "description": "The resource or action and operations that the policy applies to, extracted from the Rego policy's metadata.selector. Read-only."
       },
       {
         "name": "policy",
         "type": "string",
         "collection": false,
-        "description": ""
+        "description": "The Rego policy, represented as a JSON-escaped string in JSON requests and responses. Its package name supplies the definition's unique name and version."
       }
     ],
     "microsoft.graph.resourceQuota": [
@@ -94509,6 +95185,15 @@
         "type": "int",
         "collection": false,
         "description": "The effective maximum number of resources allowed, calculated from directorySizeQuota.total and maxPercentage. This value is read-only and changes when the organization's overall quota changes."
+      }
+    ],
+    "microsoft.graph.resourceRoleRiskAnalysisResult": [
+      {
+        "name": "riskAnalysisResults",
+        "type": "dynamic",
+        "collection": true,
+        "complexType": "microsoft.graph.riskAnalysisResult",
+        "description": "Risk analysis results associated with the resource role. Read-only. Not nullable."
       }
     ],
     "microsoft.graph.restoreAction": [],
@@ -94662,6 +95347,35 @@
         "type": "string",
         "collection": false,
         "description": ""
+      }
+    ],
+    "microsoft.graph.riskAnalysisResult": [
+      {
+        "name": "externalReferenceUrl",
+        "type": "string",
+        "collection": false,
+        "description": "The URL of the risk analysis report in the originating system. Read-only. Nullable."
+      },
+      {
+        "name": "violations",
+        "type": "dynamic",
+        "collection": true,
+        "complexType": "microsoft.graph.riskAnalysisViolation",
+        "description": "Violations reported by the risk analysis provider. An empty collection alone doesn't establish that an assignment is free of conflicts. Read-only. Not nullable."
+      }
+    ],
+    "microsoft.graph.riskAnalysisViolation": [
+      {
+        "name": "description",
+        "type": "string",
+        "collection": false,
+        "description": "The provider's description of the violation. Read-only. Nullable."
+      },
+      {
+        "name": "level",
+        "type": "string",
+        "collection": false,
+        "description": "The severity reported by the provider, for example, Medium or High. This property is a provider-defined string, not an enumeration with a fixed set of values. Read-only. Nullable."
       }
     ],
     "microsoft.graph.riskRecommendation": [
@@ -96834,6 +97548,46 @@
         "type": "int",
         "collection": false,
         "description": "The port number."
+      }
+    ],
+    "microsoft.graph.security.huntingSchemaFunctionParameter": [
+      {
+        "name": "cslType",
+        "type": "string",
+        "collection": false,
+        "description": "Data type of the parameter in Kusto Query Language (KQL) CSL format. Required."
+      },
+      {
+        "name": "defaultValue",
+        "type": "string",
+        "collection": false,
+        "description": "Default value used when the caller doesn't provide a value for this parameter."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "collection": false,
+        "description": "Name of the parameter. Required."
+      }
+    ],
+    "microsoft.graph.security.huntingSchemaTableColumn": [
+      {
+        "name": "dataType",
+        "type": "string",
+        "collection": false,
+        "description": "Data type of the column (for example, DateTime, String). Required."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "collection": false,
+        "description": "Description of the column."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "collection": false,
+        "description": "Name of the column. Required."
       }
     ],
     "microsoft.graph.security.hyperlink": [
