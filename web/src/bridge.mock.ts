@@ -11,6 +11,7 @@ import type {
 } from './wire';
 import schema from './fixtures/graph-schema.json';
 import { columnName } from './results/smart-filter';
+import { IN_QUERY } from './toolbar/timespan';
 
 /**
  * A stand-in host for `vite dev` and tests: it answers the bridge's methods from fixtures, in the shapes the real host
@@ -624,7 +625,7 @@ function timespanMs(timespan: string): number | null {
 
 /** What the host would refuse in a run's options (`QueryOptions.Problem`, in its words), or null. */
 function optionsProblem(options: QueryOptions | null | undefined): string | null {
-  if (options?.timespan) {
+  if (options?.timespan && options.timespan !== IN_QUERY) {
     const ms = timespanMs(options.timespan);
     if (ms === null || ms <= 0) {
       return 'The timespan must be an ISO 8601 duration such as P7D, or an interval start/end.';

@@ -43,6 +43,7 @@ describe('TimespanPicker', () => {
       ['1 day', 'false'],
       ['7 days', 'false'],
       ['30 days', 'true'],
+      ['Set in query', 'false'],
       ['Custom…', 'false'],
     ]);
     // A mousedown doesn't move focus (macOS WebKit), so the click lands.
@@ -53,6 +54,18 @@ describe('TimespanPicker', () => {
     expect(onChange).toHaveBeenCalledWith('P7D');
     expect(screen.queryByRole('menu')).toBeNull();
     expect(screen.getByRole('button', { name: 'Timespan: 7 days' })).toBeTruthy();
+  });
+
+  it('set_in_query_is_a_choice_of_its_own', () => {
+    const onChange = vi.fn();
+    render(<Picker onChange={onChange} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Timespan: 30 days' }));
+    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Set in query' }));
+
+    expect(onChange).toHaveBeenCalledWith('query');
+    fireEvent.click(screen.getByRole('button', { name: 'Timespan: Set in query' }));
+    expect(screen.getByRole('menuitemradio', { name: 'Set in query' }).getAttribute('aria-checked')).toBe('true');
+    expect(screen.getByRole('menuitemradio', { name: 'Custom…' }).getAttribute('aria-checked')).toBe('false');
   });
 
   it('timespan_menu_closes_on_click_outside_and_escape_never_on_blur', () => {

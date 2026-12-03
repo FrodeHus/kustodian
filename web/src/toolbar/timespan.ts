@@ -1,5 +1,8 @@
 export const DAY_MS = 24 * 60 * 60 * 1000;
 
+/** The timespan that sends none: the query's own time filter decides (the host's `QueryOptions.TimespanInQuery`). */
+export const IN_QUERY = 'query';
+
 /** The start and end of an interval timespan `start/end`, or null for a duration. */
 export function interval(timespan: string): [Date, Date] | null {
   const [start, end, ...rest] = timespan.split('/');
