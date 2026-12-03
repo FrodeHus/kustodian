@@ -105,6 +105,7 @@ follow [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- The Graph schema is regenerated from the latest beta metadata (msgraph-metadata@ecf8ae3).
 - **Selected tab stands out**: the selected tab has a lighter background and a thicker source stripe, and the stripes on the
   other tabs are fainter.
 - The Graph schema is regenerated from the latest beta metadata (msgraph-metadata@6515412).
