@@ -1,5 +1,5 @@
 {
-  "source": "msgraph-metadata@ecf8ae31295b715e4a624febde79d71112814d23; permissions https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-devx-content/master/permissions/new/permissions.json",
+  "source": "msgraph-metadata@3b4f454d217534ce29fe01d4132dd17a3ce3f415; permissions https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-devx-content/master/permissions/new/permissions.json",
   "permissions": [
     {
       "name": "APIConnectors.ReadWrite.All",
@@ -621,7 +621,7 @@
     {
       "name": "CopilotCostManagement-Policy.Read.All",
       "adminConsent": true,
-      "description": "Allows the app to read your organization's Copilot spending policies and their configuration on your behalf, including budget limits, alert thresholds, who created and last changed each policy, and who receives its alerts.",
+      "description": "Allows the app to read your organization's Copilot spending policies and their configuration on your behalf, including budget limits, alert thresholds, the Power Platform environments and Copilot packages each policy is assigned to, who created and last changed each policy, and who receives its alerts. Also allows reading your organization's model templates, their model-availability selections, and policy-template associations.",
       "tables": [
         "copilot/costManagement/spendingPolicies"
       ]
@@ -629,7 +629,7 @@
     {
       "name": "CopilotCostManagement-Policy.ReadWrite.All",
       "adminConsent": true,
-      "description": "Allows the app to read, create, update, and delete your organization's Copilot spending policies on your behalf, including changing who receives a policy's spending alerts. Creating a policy also sets who it applies to, may take effect immediately and begin restricting how much users can spend, and may include selecting the billing method that funds it.",
+      "description": "Allows the app to read, create, update, and delete your organization's Copilot spending policies on your behalf, including changing who receives a policy's spending alerts and which Power Platform environments and Copilot packages a policy applies to. Also allows reading, creating, updating, and deleting model templates and assigning or removing them from policies. Changes may affect model availability and restrict spending, and may include selecting the billing method that funds a policy.",
       "tables": [
         "copilot/costManagement/spendingPolicies"
       ]
@@ -645,7 +645,7 @@
     {
       "name": "CopilotCostManagement.Read.All",
       "adminConsent": true,
-      "description": "Allows the app to read all your organization's Copilot cost data on your behalf: any user's credit balance, consumption rankings, raw usage by service or activity session, session identifiers when available, first and last activity timestamps, security-group usage, spending policies, who they apply to, and who receives their alerts.",
+      "description": "Allows the app to read all your organization's Copilot cost data on your behalf: any user's credit balance, consumption rankings, raw usage by service or activity session, session identifiers when available, first and last activity timestamps, security-group usage, spending policies, model templates, who policies apply to, and who receives their alerts.",
       "tables": [
         "copilot/costManagement/spendingPolicies",
         "copilot/costManagement/userBalances"
@@ -2606,6 +2606,7 @@
       "description": "Allows the app to read your organization's policies on your behalf.",
       "tables": [
         "identity/conditionalAccess/namedLocations",
+        "identity/conditionalAccess/plans",
         "identity/conditionalAccess/policies",
         "identity/conditionalAccess/templates",
         "identity/continuousAccessEvaluationPolicy",
@@ -2666,6 +2667,7 @@
       "description": "Allows the app to read your organization's conditional access policies on your behalf.",
       "tables": [
         "identity/conditionalAccess/authenticationContextClassReferences",
+        "identity/conditionalAccess/plans",
         "identity/conditionalAccess/settings"
       ]
     },
@@ -2771,6 +2773,7 @@
       "description": "Allows the app to read and write your organization's conditional access policies on your behalf.",
       "tables": [
         "identity/conditionalAccess/authenticationContextClassReferences",
+        "identity/conditionalAccess/plans",
         "policies/authenticationStrengthPolicies",
         "tenantRelationships/managedTenants/conditionalAccessPolicyCoverages"
       ]
@@ -3950,7 +3953,7 @@
     {
       "name": "ThreatHunting.ReadWrite.All",
       "adminConsent": true,
-      "description": "Allows the app to run hunting queries and to read and write hunting functions on your behalf.",
+      "description": "Allows the app to run hunting queries, read, create, update, and delete your private and the organization's shared Defender saved hunting queries, and read and write hunting functions on your behalf.",
       "tables": [
         "security/huntingSavedFunctions"
       ]
