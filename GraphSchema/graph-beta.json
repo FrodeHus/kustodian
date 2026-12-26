@@ -1,6 +1,6 @@
 {
-  "source": "msgraph-metadata@ecf8ae31295b715e4a624febde79d71112814d23; permissions https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-devx-content/master/permissions/new/permissions.json",
-  "generatedAt": "2026-12-02T05:25:55.5132851+00:00",
+  "source": "msgraph-metadata@b6cd925918d9cdb2a6b05399c0b332aa42315681; permissions https://raw.githubusercontent.com/microsoftgraph/microsoft-graph-devx-content/master/permissions/new/permissions.json",
+  "generatedAt": "2026-12-26T05:18:37.8885472+00:00",
   "tables": [
     {
       "name": "accessReviewDecisions",
@@ -516,6 +516,27 @@
             "ne"
           ],
           "selectOnly": false
+        },
+        {
+          "name": "statusDetail",
+          "type": "string",
+          "description": "Only on externalConfigurationDrift.",
+          "selectOnly": false,
+          "derived": true
+        },
+        {
+          "name": "tenantDisplayName",
+          "type": "string",
+          "description": "Only on externalConfigurationDrift.",
+          "selectOnly": false,
+          "derived": true
+        },
+        {
+          "name": "odataType",
+          "type": "string",
+          "description": "The object's type: @odata.type without #, such as microsoft.graph.externalConfigurationDrift; microsoft.graph.configurationDrift when Graph sends none.",
+          "selectOnly": false,
+          "derived": true
         }
       ]
     },
@@ -614,6 +635,27 @@
             "ne"
           ],
           "selectOnly": false
+        },
+        {
+          "name": "statusDetail",
+          "type": "string",
+          "description": "Only on externalConfigurationMonitoringResult.",
+          "selectOnly": false,
+          "derived": true
+        },
+        {
+          "name": "tenantDisplayName",
+          "type": "string",
+          "description": "Only on externalConfigurationMonitoringResult.",
+          "selectOnly": false,
+          "derived": true
+        },
+        {
+          "name": "odataType",
+          "type": "string",
+          "description": "The object's type: @odata.type without #, such as microsoft.graph.externalConfigurationMonitoringResult; microsoft.graph.configurationMonitoringResult when Graph sends none.",
+          "selectOnly": false,
+          "derived": true
         }
       ]
     },
@@ -760,6 +802,48 @@
             "ne"
           ],
           "selectOnly": false
+        },
+        {
+          "name": "configurationTemplateId",
+          "type": "string",
+          "description": "Only on externalConfigurationMonitor.",
+          "selectOnly": false,
+          "derived": true
+        },
+        {
+          "name": "configurationTemplateVersion",
+          "type": "string",
+          "description": "Only on externalConfigurationMonitor.",
+          "selectOnly": false,
+          "derived": true
+        },
+        {
+          "name": "monitorId",
+          "type": "string",
+          "description": "Only on externalConfigurationMonitor.",
+          "selectOnly": false,
+          "derived": true
+        },
+        {
+          "name": "statusDetail",
+          "type": "string",
+          "description": "Only on externalConfigurationMonitor.",
+          "selectOnly": false,
+          "derived": true
+        },
+        {
+          "name": "tenantDisplayName",
+          "type": "string",
+          "description": "Only on externalConfigurationMonitor.",
+          "selectOnly": false,
+          "derived": true
+        },
+        {
+          "name": "odataType",
+          "type": "string",
+          "description": "The object's type: @odata.type without #, such as microsoft.graph.externalConfigurationMonitor; microsoft.graph.configurationMonitor when Graph sends none.",
+          "selectOnly": false,
+          "derived": true
         }
       ]
     },
@@ -5763,6 +5847,13 @@
           "derived": true
         },
         {
+          "name": "allowPasswordChangeAfterSecureSignIn",
+          "type": "bool",
+          "description": "Only on passwordAuthenticationMethodConfiguration. Whether users who are registered only for passwordless authentication methods can change their password through the My Sign-ins portal. The default value is false. Not nullable. Applies tenant-wide, without group-level or password-profile-level targeting. Supported in workforce tenants only.",
+          "selectOnly": false,
+          "derived": true
+        },
+        {
           "name": "pinLength",
           "type": "int",
           "description": "Only on qrCodePinAuthenticationMethodConfiguration. A memorized alphanumeric secret code. Minimum length is 8 as per NIST 800-63B and can't be longer than 20 digits.",
@@ -6080,6 +6171,13 @@
           "name": "isSoftwareOathEnabled",
           "type": "bool",
           "description": "Only on microsoftAuthenticatorAuthenticationMethodConfiguration. true if users can use the OTP code generated by the Microsoft Authenticator app, false otherwise.",
+          "selectOnly": false,
+          "derived": true
+        },
+        {
+          "name": "allowPasswordChangeAfterSecureSignIn",
+          "type": "bool",
+          "description": "Only on passwordAuthenticationMethodConfiguration. Whether users who are registered only for passwordless authentication methods can change their password through the My Sign-ins portal. The default value is false. Not nullable. Applies tenant-wide, without group-level or password-profile-level targeting. Supported in workforce tenants only.",
           "selectOnly": false,
           "derived": true
         },
@@ -6492,7 +6590,7 @@
         {
           "name": "channelMigrationDetails",
           "type": "dynamic",
-          "description": "",
+          "description": "Details about the migration of the chat to a channel, including the destination channel and team, when the migration occurred, and who initiated it. null if the chat wasn't migrated. Read-only. Returned by the Get chat and List chats operations. Supports $select. Doesn't support $filter.",
           "selectOnly": false,
           "complexType": "microsoft.graph.chatToChannelMigrationDetails"
         },
@@ -7908,7 +8006,7 @@
         {
           "name": "sourceAgentId",
           "type": "string",
-          "description": "Original agent identifier from source system.",
+          "description": "Original agent identifier from the source system.\nFor Graph create requests, this property is required and must be a non-null,\nnon-empty string containing a non-whitespace character. Legacy reads may return null.\nOn PATCH, omission or null preserves the stored value; an empty string is applied.",
           "selectOnly": false
         },
         {
@@ -13662,6 +13760,20 @@
           "derived": true
         },
         {
+          "name": "repositoryDetail",
+          "type": "string",
+          "description": "Only on winGetApp. Additional repository-specific information interpreted according to repositoryType. For microsoftStore, this is a two-character market code, such as US. For windowsPackageManagerCommunity, this property is not used and is null.",
+          "selectOnly": false,
+          "derived": true
+        },
+        {
+          "name": "repositoryType",
+          "type": "string",
+          "description": "Only on winGetApp. The type of repository the WinGet application is sourced from. Options include microsoftStore and windowsPackageManagerCommunity. Required at creation time, cannot be modified on existing objects.",
+          "selectOnly": false,
+          "derived": true
+        },
+        {
           "name": "allowedArchitectures",
           "type": "string",
           "description": "Only on windowsAutoUpdateCatalogApp, win32LobApp. Indicates the set of CPU architectures on which this application is allowed to be installed. When null, the app is eligible for installation on all the supported architectures. Possible values are: x86, x64, arm64, or a combination of them.",
@@ -16753,6 +16865,18 @@
           "selectOnly": false
         },
         {
+          "name": "certificateAlgorithm",
+          "type": "string",
+          "description": "The leaf certificate public-key algorithm, independent of the issuer's key algorithm. Returns unknown when supported metadata is unavailable. Read-only. Supports $select.",
+          "selectOnly": false
+        },
+        {
+          "name": "certificateKeySize",
+          "type": "string",
+          "description": "The leaf certificate RSA key size or elliptic curve. Returns unknown when supported metadata is unavailable. Read-only. Supports $select.",
+          "selectOnly": false
+        },
+        {
           "name": "certificateStatus",
           "type": "string",
           "description": "The current status of a certificate. Active value indicates the is in its validity period and not revoked. Revoked value indicates the certificate has been revoked and is no longer valid. Expired value indicates that the validity period of the certificate has lapsed. Possible values are: active, revoked, expired. Read-only. Supports $filter and $orderby. Possible values are: unknown, active, revoked, expired, unknownFutureValue.",
@@ -16800,6 +16924,12 @@
           "description": "Certificate extensions that further define the purpose of the public key contained in a certificate. Data is formatted as a comma-separated list of object identifiers (OID). For example a possible value is '1.3.6.1.5.5.7.3.2'. Read-only. Nullable.",
           "selectOnly": false,
           "collection": true
+        },
+        {
+          "name": "hashingAlgorithm",
+          "type": "string",
+          "description": "The hash used in the leaf certificate signature, not its public-key algorithm or thumbprint hash. Returns unknown when supported metadata is unavailable. Read-only. Supports $select.",
+          "selectOnly": false
         },
         {
           "name": "issuerId",
@@ -20438,6 +20568,35 @@
           "name": "scriptContent",
           "type": "string",
           "description": "The script content.",
+          "selectOnly": false
+        }
+      ]
+    },
+    {
+      "name": "deviceManagement_deviceESimStatuses",
+      "path": "deviceManagement/deviceESimStatuses",
+      "entityType": "microsoft.graph.deviceESimStatus",
+      "description": "Represents the eSIM status for a managed device, including all installed eSIM profiles.",
+      "docsUrl": "https://learn.microsoft.com/graph/api/resources/deviceesimstatus?view=graph-rest-beta",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "The unique identifier for an entity. Read-only.",
+          "selectOnly": false
+        },
+        {
+          "name": "eSimProfiles",
+          "type": "dynamic",
+          "description": "The eSIM profiles installed on the device. This property is read-only.",
+          "selectOnly": false,
+          "collection": true,
+          "complexType": "microsoft.graph.eSimProfile"
+        },
+        {
+          "name": "lastSyncDateTime",
+          "type": "datetime",
+          "description": "The date and time that the eSIM status was last synced with Intune. This property is read-only.",
           "selectOnly": false
         }
       ]
@@ -29372,6 +29531,12 @@
           "selectOnly": false
         },
         {
+          "name": "keyAlgorithm",
+          "type": "string",
+          "description": "Public key algorithm inferred from the imported PFX certificate. Existing records default to unknown until evaluated by the service.",
+          "selectOnly": false
+        },
+        {
           "name": "keyName",
           "type": "string",
           "description": "Name of the key (within the provider) used to encrypt the blob.",
@@ -34840,6 +35005,12 @@
           "complexType": "microsoft.graph.multiTenantApplicationsToProvision"
         },
         {
+          "name": "relationshipLifetimeInDays",
+          "type": "int",
+          "description": "The relationship lifetime in whole days, from 1 through 730, inclusive. Nullable.",
+          "selectOnly": false
+        },
+        {
           "name": "version",
           "type": "string",
           "description": "The version of the policy template. Version count increased by 1 when updated. Supports $filter (lt, le, gt, ge, eq, ne) and $orderBy.",
@@ -34893,6 +35064,12 @@
             "eq",
             "ne"
           ],
+          "selectOnly": false
+        },
+        {
+          "name": "expirationDateTime",
+          "type": "datetime",
+          "description": "The date and time when the relationship expires, in ISO 8601 format and UTC. When the governed tenant accepts an initial or renewal request with a policy lifetime, the expiration is the acceptance time plus that lifetime. An early renewal replaces the prior expiration; it doesn't add time to it. This value is separate from the governance request's expiration. Nullable; older relationships might not have an expiration date. Read-only.",
           "selectOnly": false
         },
         {
@@ -35043,6 +35220,12 @@
             "eq",
             "ne"
           ],
+          "selectOnly": false
+        },
+        {
+          "name": "requestType",
+          "type": "string",
+          "description": "The type of governance request. The possible values are: initial (0, for a new relationship), renewal (1, for an existing relationship), and unknownFutureValue (2, evolvable enumeration sentinel value; don't use). Use the string names in JSON. Not nullable. If omitted on creation, defaults to initial. A legacy request stored with a null value is returned as initial.",
           "selectOnly": false
         },
         {
@@ -39409,7 +39592,7 @@
         {
           "name": "disableNesting",
           "type": "bool",
-          "description": "Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can't be added as members. You can set this property only for security groups that have isAssignableToRole set to false. The property is read-only for Microsoft 365 groups and groups that have isAssignableToRole set to true. Not nullable. Requires $select to retrieve. Supports $filter (eq). The least privileged permission to read or write this property is Group-NestingSupport.ReadWrite.All.",
+          "description": "Indicates whether other groups can be added as members of this group. The default value is false. When set to true, other groups can't be added as members. You can set this property only when you create a security group that has isAssignableToRole set to false. After the group is created, this property is read-only. Not nullable. Requires $select to retrieve. Supports $filter (eq).",
           "filter": [
             "eq"
           ],
@@ -44427,6 +44610,82 @@
       ]
     },
     {
+      "name": "identity_conditionalAccess_plans",
+      "path": "identity/conditionalAccess/plans",
+      "entityType": "microsoft.graph.conditionalAccessPolicyPlan",
+      "description": "",
+      "docsUrl": "https://learn.microsoft.com/graph/api/resources/conditionalaccesspolicyplan?view=graph-rest-beta",
+      "permissions": [
+        "Policy.Read.ConditionalAccess",
+        "Policy.ReadWrite.ConditionalAccess"
+      ],
+      "columns": [
+        {
+          "name": "deletedDateTime",
+          "type": "datetime",
+          "description": "Shows the last date and time the policy was deleted.",
+          "selectOnly": false
+        },
+        {
+          "name": "createdDateTime",
+          "type": "datetime",
+          "description": "The date and time the plan was created, in UTC. Read-only.",
+          "selectOnly": false
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "A free-text description of the plan's purpose and scope.",
+          "selectOnly": false
+        },
+        {
+          "name": "displayName",
+          "type": "string",
+          "description": "The administrator-defined display name for the plan.",
+          "selectOnly": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "description": "The unique identifier for the plan. Read-only. Inherits from entity.",
+          "selectOnly": false
+        },
+        {
+          "name": "modifiedDateTime",
+          "type": "datetime",
+          "description": "The date and time the plan was last modified, in UTC. Read-only.",
+          "selectOnly": false
+        },
+        {
+          "name": "owners",
+          "type": "dynamic",
+          "description": "The IDs of users and groups recorded as metadata owners of the plan. Does not grant any role or permission to the plan.",
+          "selectOnly": false,
+          "collection": true
+        },
+        {
+          "name": "sharedConditions",
+          "type": "dynamic",
+          "description": "The conditions that apply to every rule in the plan. During evaluation, these conditions are combined with each rule's conditions property; rules can add conditions but can't remove plan-level conditions.",
+          "selectOnly": false,
+          "complexType": "microsoft.graph.conditionalAccessConditionSet"
+        },
+        {
+          "name": "tags",
+          "type": "dynamic",
+          "description": "The administrator-defined tags used to categorize and organize the plan.",
+          "selectOnly": false,
+          "collection": true
+        },
+        {
+          "name": "templateId",
+          "type": "string",
+          "description": "The identifier of the Microsoft-managed template from which the plan was created. The value is null for custom plans.",
+          "selectOnly": false
+        }
+      ]
+    },
+    {
       "name": "identity_conditionalAccess_policies",
       "path": "identity/conditionalAccess/policies",
       "entityType": "microsoft.graph.conditionalAccessPolicy",
@@ -47847,6 +48106,12 @@
           "complexType": "microsoft.graph.networkaccess.privateAccessDetails"
         },
         {
+          "name": "privateSourceIp",
+          "type": "string",
+          "description": "",
+          "selectOnly": false
+        },
+        {
           "name": "receivedBytes",
           "type": "long",
           "description": "Accumulative bytes received.",
@@ -49381,7 +49646,7 @@
         {
           "name": "mode",
           "type": "dynamic",
-          "description": "Only on desk, workspace. The mode of the desk. The supported modes are:assignedPlaceMode - Desks that are assigned to a user.reservablePlaceMode - Desks that can be booked in advance using desk reservation tools.dropInPlaceMode - First come, first served desks. When you plug into a peripheral on one of these desks, the desk is booked for you, assuming the peripheral is associated with the desk in the Microsoft Teams Rooms pro management portal.unavailablePlaceMode - Desks that are taken down for maintenance or marked as not reservable.",
+          "description": "Only on desk, room, workspace. The mode of the desk. The supported modes are:assignedPlaceMode - Desks that are assigned to a user.reservablePlaceMode - Desks that can be booked in advance using desk reservation tools.dropInPlaceMode - First come, first served desks. When you plug into a peripheral on one of these desks, the desk is booked for you, assuming the peripheral is associated with the desk in the Microsoft Teams Rooms pro management portal.unavailablePlaceMode - Desks that are taken down for maintenance or marked as not reservable.",
           "selectOnly": false,
           "complexType": "microsoft.graph.placeMode",
           "derived": true
@@ -50710,6 +50975,13 @@
           "name": "isSoftwareOathEnabled",
           "type": "bool",
           "description": "Only on microsoftAuthenticatorAuthenticationMethodConfiguration. true if users can use the OTP code generated by the Microsoft Authenticator app, false otherwise.",
+          "selectOnly": false,
+          "derived": true
+        },
+        {
+          "name": "allowPasswordChangeAfterSecureSignIn",
+          "type": "bool",
+          "description": "Only on passwordAuthenticationMethodConfiguration. Whether users who are registered only for passwordless authentication methods can change their password through the My Sign-ins portal. The default value is false. Not nullable. Applies tenant-wide, without group-level or password-profile-level targeting. Supported in workforce tenants only.",
           "selectOnly": false,
           "derived": true
         },
@@ -61771,7 +62043,7 @@
         {
           "name": "contentTypes",
           "type": "dynamic",
-          "description": "Content kinds this repository is configured to deploy. The possible values are: customDetection, unknownFutureValue, defenderWorkbook. Use the Prefer: include-unknown-enum-members request header to get defenderWorkbook.",
+          "description": "Content kinds this repository is configured to deploy. The possible values are: customDetection, unknownFutureValue, defenderWorkbook, defenderAutomationRule, defenderAutomationPlaybook, defenderAutomationIntegration. Use the Prefer: include-unknown-enum-members request header to get the following value or values in this evolvable enum: defenderWorkbook, defenderAutomationRule, defenderAutomationPlaybook, defenderAutomationIntegration.",
           "selectOnly": false,
           "collection": true
         },
@@ -62388,31 +62660,31 @@
         {
           "name": "body",
           "type": "string",
-          "description": "",
+          "description": "KQL definition of the function. Omitted from collection responses; use Get to retrieve it.",
           "selectOnly": false
         },
         {
           "name": "createdBy",
           "type": "string",
-          "description": "",
+          "description": "Identity of the function's creator. Read-only.",
           "selectOnly": false
         },
         {
           "name": "description",
           "type": "string",
-          "description": "",
+          "description": "Description of the function.",
           "selectOnly": false
         },
         {
           "name": "functionType",
           "type": "string",
-          "description": "",
+          "description": "Classification of the function. Read-only. The possible values are: defenderBuiltinFunction, logAnalyticsBuiltinFunction, defenderSavedFunction, logAnalyticsSavedFunction, unknownFutureValue. These enum values don't imply that this API supports managing built-in or Log Analytics functions.",
           "selectOnly": false
         },
         {
           "name": "inputParameters",
           "type": "dynamic",
-          "description": "",
+          "description": "Input parameter definitions owned by the function. Updated as a collection with the parent function; parameters aren't independently addressable resources.",
           "selectOnly": false,
           "collection": true,
           "complexType": "microsoft.graph.security.huntingSchemaFunctionParameter"
@@ -62420,37 +62692,37 @@
         {
           "name": "isReadOnly",
           "type": "bool",
-          "description": "",
+          "description": "Indicates whether the function is read-only for the caller. Read-only.",
           "selectOnly": false
         },
         {
           "name": "isShared",
           "type": "bool",
-          "description": "",
+          "description": "Indicates whether the function is shared with the organization. Set on creation and can't be changed. Application-only callers must set this property to true when creating a function.",
           "selectOnly": false
         },
         {
           "name": "lastModifiedBy",
           "type": "string",
-          "description": "",
+          "description": "Identity of the last caller to modify the function. Read-only.",
           "selectOnly": false
         },
         {
           "name": "lastModifiedDateTime",
           "type": "datetime",
-          "description": "",
+          "description": "Date and time the function was last modified, in ISO 8601 format and UTC. Informational only; not a concurrency token. Read-only.",
           "selectOnly": false
         },
         {
           "name": "name",
           "type": "string",
-          "description": "",
+          "description": "Name of the function.",
           "selectOnly": false
         },
         {
           "name": "outputColumns",
           "type": "dynamic",
-          "description": "",
+          "description": "Output column definitions computed from the KQL body. Columns aren't independently addressable resources. Read-only.",
           "selectOnly": false,
           "collection": true,
           "complexType": "microsoft.graph.security.huntingSchemaTableColumn"
@@ -62458,13 +62730,13 @@
         {
           "name": "path",
           "type": "string",
-          "description": "",
+          "description": "Folder path used to organize the function.",
           "selectOnly": false
         },
         {
           "name": "resourceId",
           "type": "string",
-          "description": "",
+          "description": "Service-generated resource identifier. This value is distinct from the caller-provided id. Read-only.",
           "selectOnly": false
         }
       ]
@@ -63856,6 +64128,13 @@
           "type": "string",
           "description": "The unique identifier for an entity. Read-only.",
           "selectOnly": false
+        },
+        {
+          "name": "contentProvenance",
+          "type": "dynamic",
+          "description": "",
+          "selectOnly": false,
+          "complexType": "microsoft.graph.security.contentProvenance"
         },
         {
           "name": "createdBy",
@@ -71990,6 +72269,13 @@
           "type": "string",
           "description": "The Microsoft Entra ID-assigned tenant ID of the customer. Read-only.",
           "selectOnly": false
+        },
+        {
+          "name": "viewpoint",
+          "type": "dynamic",
+          "description": "The signed-in user's assigned GDAP roles for this customer. Read-only. Nullable. Returned only when explicitly selected with $select. Populated by filterByCurrentUser; null when selected on ordinary customer list or get requests. Supports $filter (any with eq on unifiedRoles/roleDefinitionId) only through filterByCurrentUser.",
+          "selectOnly": false,
+          "complexType": "microsoft.graph.delegatedAdminCustomerViewpoint"
         }
       ]
     },
@@ -80194,6 +80480,12 @@
         "description": "Indicates whether Cross-Origin-Opener-Policy (COOP) headers are enforced on browser-based authentication responses for the application. Set to true to enable enforcement, false to temporarily suppress enforcement, or null to use the service default. For how-to guidance, see Control Cross-Origin-Opener-Policy enforcement."
       },
       {
+        "name": "extendRefreshTokenLifetime",
+        "type": "bool",
+        "collection": false,
+        "description": "If true, the maximum refresh token lifetime is unlimited. Every new refresh token issued from an older refresh token receives a fresh 90-day lifetime. If false, the maximum refresh token lifetime is 7 days. After 7 days from the issuance of the first refresh token, refresh tokens can no longer extend their lifetime through re-issuance because the original request timestamp is preserved. If this flag is not set, the default behavior depends on the type: For applications, the maximum lifetime of refresh tokens is unlimited. For Agent Identities, the maximum lifetime of refresh tokens is limited to 7 days."
+      },
+      {
         "name": "removeUnverifiedEmailClaim",
         "type": "bool",
         "collection": false,
@@ -81234,20 +81526,20 @@
         "type": "dynamic",
         "collection": false,
         "complexType": "microsoft.graph.identitySet",
-        "description": ""
+        "description": "Identity of the user who initiated the migration. Read-only."
       },
       {
         "name": "migratedAtDateTime",
         "type": "datetime",
         "collection": false,
-        "description": ""
+        "description": "Date and time when the chat was migrated, in UTC. The timestamp uses ISO 8601 format. Read-only."
       },
       {
         "name": "targetChannel",
         "type": "dynamic",
         "collection": false,
         "complexType": "microsoft.graph.channelIdentity",
-        "description": ""
+        "description": "Identity of the channel that the chat was migrated to, and the team that contains it. Read-only."
       }
     ],
     "microsoft.graph.chatViewpoint": [
@@ -84202,6 +84494,15 @@
         "description": "The directory roles that the Microsoft partner is assigned in the customer tenant."
       }
     ],
+    "microsoft.graph.delegatedAdminCustomerViewpoint": [
+      {
+        "name": "unifiedRoles",
+        "type": "dynamic",
+        "collection": true,
+        "complexType": "microsoft.graph.unifiedRole",
+        "description": "The distinct role definition IDs assigned to the signed-in user through qualifying GDAP security-group assignments for this customer. Read-only. Not nullable. Supports $filter (any with eq on roleDefinitionId) only through filterByCurrentUser. Filtering customers by a role doesn't reduce this collection; it retains all qualifying assigned roles."
+      }
+    ],
     "microsoft.graph.delegatedAdminRelationshipCustomerParticipant": [
       {
         "name": "displayName",
@@ -85689,6 +85990,158 @@
         "type": "string",
         "collection": false,
         "description": "The ID of the default sensitivity label for items in the drive. Read-only."
+      }
+    ],
+    "microsoft.graph.eSimProfile": [
+      {
+        "name": "autoEnable",
+        "type": "bool",
+        "collection": false,
+        "description": "Indicates whether the discovered profile must be enabled automatically after install. Windows only. This property is read-only."
+      },
+      {
+        "name": "carrierSettingsVersion",
+        "type": "string",
+        "collection": false,
+        "description": "The version of the carrier settings. This value is available in iOS 12 and later. Apple only. This property is read-only."
+      },
+      {
+        "name": "configuredBy",
+        "type": "string",
+        "collection": false,
+        "description": "The identifier of the entity (user or policy) that configured the eSIM profile. This property is read-only."
+      },
+      {
+        "name": "discoveryState",
+        "type": "string",
+        "collection": false,
+        "description": "Current state of the discovery operation for the download server. Windows only. This property is read-only."
+      },
+      {
+        "name": "downloadErrorDetail",
+        "type": "string",
+        "collection": false,
+        "description": "Detailed error if the profile download and install procedure failed on the download server. Reuses the existing eSimProfileErrorDetail enum. Windows only. This property is read-only."
+      },
+      {
+        "name": "downloadServerName",
+        "type": "string",
+        "collection": false,
+        "description": "The name of the download server (SM-DP+ / discovery server). Windows only. This property is read-only."
+      },
+      {
+        "name": "eid",
+        "type": "string",
+        "collection": false,
+        "description": "The eUICC Identifier (EID) of the eSIM card. This property is read-only."
+      },
+      {
+        "name": "entityId",
+        "type": "string",
+        "collection": false,
+        "description": "The composite inventory entity identifier for this eSIM profile instance. This property is read-only."
+      },
+      {
+        "name": "errorDetail",
+        "type": "string",
+        "collection": false,
+        "description": "The error detail of the eSIM profile, if any. This property is read-only."
+      },
+      {
+        "name": "iccid",
+        "type": "string",
+        "collection": false,
+        "description": "The Integrated Circuit Card Identifier (ICCID) of the eSIM profile. This property is read-only."
+      },
+      {
+        "name": "imei",
+        "type": "string",
+        "collection": false,
+        "description": "The device International Mobile Equipment Identity (IMEI) number. This value is available in iOS 12 and later. Apple only. This property is read-only."
+      },
+      {
+        "name": "isActive",
+        "type": "bool",
+        "collection": false,
+        "description": "Indicates whether the eSIM profile is the currently active profile on the device. This property is read-only."
+      },
+      {
+        "name": "isDiscoveryServer",
+        "type": "bool",
+        "collection": false,
+        "description": "Indicates whether the server is a discovery server or if it is used for bulk download. Windows only. This property is read-only."
+      },
+      {
+        "name": "isEnabled",
+        "type": "bool",
+        "collection": false,
+        "description": "Indicates whether the eSIM profile is currently enabled. This property is read-only."
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "collection": false,
+        "description": "The label of this subscription. This value is available in iOS 12 and later. Apple only. This property is read-only."
+      },
+      {
+        "name": "labelId",
+        "type": "string",
+        "collection": false,
+        "description": "The unique identifier for this subscription. This value is available in iOS 12 and later. Apple only. This property is read-only."
+      },
+      {
+        "name": "matchingId",
+        "type": "string",
+        "collection": false,
+        "description": "The matching identifier used to download the eSIM profile. This property is read-only."
+      },
+      {
+        "name": "maximumAttempts",
+        "type": "int",
+        "collection": false,
+        "description": "How many times profile download should be attempted before giving up. Windows only. This property is read-only."
+      },
+      {
+        "name": "meid",
+        "type": "string",
+        "collection": false,
+        "description": "The device Mobile Equipment Identifier (MEID) number. This value is available in iOS 12 and later. Apple only. This property is read-only."
+      },
+      {
+        "name": "phoneNumber",
+        "type": "string",
+        "collection": false,
+        "description": "The raw phone number without punctuation and including country code. This value is available in iOS 12 and later. Apple only. This property is read-only."
+      },
+      {
+        "name": "serverName",
+        "type": "string",
+        "collection": false,
+        "description": "The name of the SM-DP+ server for the eSIM profile. This property is read-only."
+      },
+      {
+        "name": "slot",
+        "type": "string",
+        "collection": false,
+        "description": "The description of the slot that contains the SIM representing this subscription. This value is available in iOS 12 and later. Apple only. This property is read-only."
+      },
+      {
+        "name": "state",
+        "type": "string",
+        "collection": false,
+        "description": "The state of the eSIM profile. This property is read-only."
+      },
+      {
+        "name": "subscriberCarrierNetwork",
+        "type": "string",
+        "collection": false,
+        "description": "The name of the home carrier network. This value is available in iOS 16 and later. Apple only. This property is read-only."
+      },
+      {
+        "name": "windowsESimId",
+        "type": "string",
+        "collection": false,
+        "description": "The Windows eSIM identifier used as part of the composite inventory entity identifier. This property is read-only."
       }
     ],
     "microsoft.graph.editAction": [],
@@ -94805,6 +95258,12 @@
         "description": "The identifier of the source policy template from which this snapshot was created."
       },
       {
+        "name": "relationshipLifetimeInDays",
+        "type": "int",
+        "collection": false,
+        "description": "The relationship lifetime in whole days captured from the policy template when the snapshot was taken. Nullable. Read-only."
+      },
+      {
         "name": "version",
         "type": "int",
         "collection": false,
@@ -95863,6 +96322,44 @@
         "type": "string",
         "collection": false,
         "description": "The decision reached by automated investigation. The possible values are: unknown, suspicious, malicious, noThreatsFound, unknownFutureValue."
+      }
+    ],
+    "microsoft.graph.security.alertGroupingConfiguration": [
+      {
+        "name": "groupByAlertFields",
+        "type": "string",
+        "collection": false,
+        "description": "The alert fields used to group alerts when matchingMethod is selected. This flagged enumeration allows multiple members to be selected simultaneously. The possible values are: none, displayName, severity, unknownFutureValue."
+      },
+      {
+        "name": "groupByCustomFields",
+        "type": "string",
+        "collection": true,
+        "description": "The names of custom fields used to group alerts when matchingMethod is selected."
+      },
+      {
+        "name": "groupByEntities",
+        "type": "string",
+        "collection": false,
+        "description": "The entity types used to group alerts when matchingMethod is selected. This flagged enumeration allows multiple members to be selected simultaneously. The possible values are: none, url, user, file, machine, ip, process, mailbox, mailCluster, mailMessage, securityGroup, registryValue, cloudApplication, oAuthApplication, cloudLogonSession, azureResource, amazonResource, googleCloudResource, teamsMessage, iotDevice, dns, aiAgent, unknownFutureValue."
+      },
+      {
+        "name": "isEnabled",
+        "type": "bool",
+        "collection": false,
+        "description": "Indicates whether custom alert grouping is enabled. The default is false. This setting doesn't affect automatic incident correlation."
+      },
+      {
+        "name": "lookbackDuration",
+        "type": "timespan",
+        "collection": false,
+        "description": "The period during which alerts are considered for custom grouping. The default is five hours (PT5H). When custom grouping is enabled, the duration must be from five minutes through seven days."
+      },
+      {
+        "name": "matchingMethod",
+        "type": "string",
+        "collection": false,
+        "description": "The method used to match alerts for custom grouping. The possible values are: allEntities, ruleOnly, selected, unknownFutureValue. The default is allEntities."
       }
     ],
     "microsoft.graph.security.alertTemplate": [
@@ -96948,6 +97445,32 @@
         "description": "UTC time of the last effective modification."
       }
     ],
+    "microsoft.graph.security.contentProvenance": [
+      {
+        "name": "contentId",
+        "type": "string",
+        "collection": false,
+        "description": ""
+      },
+      {
+        "name": "contentVersion",
+        "type": "string",
+        "collection": false,
+        "description": ""
+      },
+      {
+        "name": "packageId",
+        "type": "string",
+        "collection": false,
+        "description": ""
+      },
+      {
+        "name": "packageVersion",
+        "type": "string",
+        "collection": false,
+        "description": ""
+      }
+    ],
     "microsoft.graph.security.cvssSummary": [
       {
         "name": "score",
@@ -97607,10 +98130,17 @@
     "microsoft.graph.security.impactedAsset": [],
     "microsoft.graph.security.incidentConfiguration": [
       {
+        "name": "alertGroupingConfiguration",
+        "type": "dynamic",
+        "collection": false,
+        "complexType": "microsoft.graph.security.alertGroupingConfiguration",
+        "description": "Settings that control custom grouping of alerts generated by the rule. Custom alert grouping is independent of automatic incident correlation."
+      },
+      {
         "name": "isExcludedFromIncidentCorrelation",
         "type": "bool",
         "collection": false,
-        "description": "Indicates whether alerts generated by the rule are excluded from automatic incident correlation. When true, each alert creates a standalone, single-alert incident. When false, alerts can be correlated with other related alerts. The default is false. On create, null or omission defaults to false. On update, null or omission leaves the existing value unchanged."
+        "description": "Indicates whether alerts generated by the rule are excluded from automatic incident correlation. This setting is independent of custom alert grouping. The default is false. On create, null or omission defaults to false. On update, null or omission leaves the existing value unchanged."
       }
     ],
     "microsoft.graph.security.incidentTaskResponseAction": [
@@ -98859,6 +99389,32 @@
       {
         "name": "configuratorUrl",
         "type": "string",
+        "collection": false,
+        "description": ""
+      },
+      {
+        "name": "createdBy",
+        "type": "dynamic",
+        "collection": false,
+        "complexType": "microsoft.graph.sharePointIdentitySet",
+        "description": ""
+      },
+      {
+        "name": "createdDateTime",
+        "type": "datetime",
+        "collection": false,
+        "description": ""
+      },
+      {
+        "name": "lastModifiedBy",
+        "type": "dynamic",
+        "collection": false,
+        "complexType": "microsoft.graph.sharePointIdentitySet",
+        "description": ""
+      },
+      {
+        "name": "lastModifiedDateTime",
+        "type": "datetime",
         "collection": false,
         "description": ""
       },
